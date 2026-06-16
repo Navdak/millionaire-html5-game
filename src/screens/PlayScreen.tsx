@@ -18,9 +18,10 @@ import { WrongAnswerModal } from '../components/WrongAnswerModal'
 import { ReplayAnimation } from '../components/ReplayAnimation'
 import { QuestionReveal } from '../components/QuestionReveal'
 import { ConfettiBurst } from '../components/ConfettiBurst'
+import { CountUpAmount } from '../components/CountUpAmount'
 import { CompactLadder } from '../components/CompactLadder'
 import { StudioBackground } from '../components/StudioBackground'
-import { Logo } from '../components/Logo'
+import stageBackgroundUrl from '../assets/images/stage-background.jpg'
 import { useTimer } from '../hooks/useTimer'
 import { useSound, useMusic, useTension, playVictoryFanfare } from '../hooks/useSound'
 import { useT } from '../i18n/useT'
@@ -41,7 +42,7 @@ export function PlayScreen() {
   const setNewBest = useGameStore((s) => s.setNewBest)
 
   const {
-    phase, currentQuestion, levelQuestionIndex, currentLevel,
+    phase, currentQuestion, levelQuestionIndex, currentLevel, peakLevel,
     levelQuestions, bankedAmount, lifelines, selectedOption, answerConfirmed,
     promotions, demotions, correctAnswers, totalAnswered, categoryBreakdown,
     finalWinnings,
@@ -156,6 +157,7 @@ export function PlayScreen() {
         correctAnswers,
         promotions,
         demotions,
+        levelReached: peakLevel,
         categoryBreakdown,
       }
       const isNewBest = recordResult(result)
@@ -256,41 +258,52 @@ export function PlayScreen() {
   const currentAmount = PRIZE_LADDER[currentQuestion - 1]?.amount ?? 0
 
   return (
-    <div className="min-h-screen flex bg-[var(--bg-primary)] max-w-lg mx-auto relative overflow-hidden">
-      <StudioBackground />
+    <div className="min-h-screen flex bg-[var(--bg-primary)] max-w-lg mx-auto relative z-0 overflow-hidden">
+      <StudioBackground image={stageBackgroundUrl} imageOpacity={0.22} imageBlur={3} overlayStrength={0.88} />
       {/* Main content column */}
       <div className="flex-1 flex flex-col min-w-0">
-      {/* Top bar */}
-      <div className="flex items-center justify-between px-4 pt-4 pb-2">
-        <button
-          onClick={() => setShowExitModal(true)}
-          className="text-[var(--text-muted)] hover:text-[var(--text-primary)] p-2 rounded-xl hover:bg-[var(--bg-card)] transition-colors"
-          aria-label="Exit game"
-        >
-          <X size={18} />
-        </button>
-
-        <div className="text-center">
-          <div className="flex justify-center mb-0.5">
-            <Logo size={24} />
+      {/* Top bar — clean three-zone: progress | prize | level+timer */}
+      <div className="flex items-center px-4 pt-2 pb-1.5">
+        {/* Left zone: exit + question progress */}
+        <div className="flex items-center gap-2 shrink-0">
+          <motion.button
+            onClick={() => setShowExitModal(true)}
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.92 }}
+            transition={{ type: 'spring', stiffness: 500, damping: 25 }}
+            className="btn-tactile-outline w-8 h-8 rounded-lg glass-card flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+            aria-label="Exit game"
+          >
+            <X size={14} />
+          </motion.button>
+          <div>
+            <p className="text-[10px] text-[var(--text-muted)] uppercase tracking-wider leading-none">
+              {t.questionOf(currentQuestion, TOTAL_QUESTIONS)}
+            </p>
           </div>
-          <p className="text-xs text-[var(--text-muted)] uppercase tracking-wider">
-            {t.questionOf(currentQuestion, TOTAL_QUESTIONS)}
-          </p>
-          <p className="text-sm font-semibold text-[var(--text-secondary)]">
-            {t.level} {currentLevel} · {currentLevel <= 2 ? t.easy : currentLevel <= 5 ? t.medium : currentLevel <= 8 ? t.hard : t.expert}
-          </p>
         </div>
 
-        <div className="flex items-center gap-2">
-          <button
-            onClick={() => setShowLadder(true)}
-            className="text-xs text-[var(--highlight)] font-semibold px-2 py-1 rounded-lg border border-[var(--highlight)]/30 hover:bg-[var(--highlight)]/10 transition-colors"
+        {/* Center: prize — the focal point */}
+        <button
+          onClick={() => setShowLadder(true)}
+          className="mx-auto"
+          aria-label={`Current prize ${formatAmount(currentAmount)} — tap to view prize ladder`}
+        >
+          <span
+            className="text-xl font-black text-gold tracking-tight"
+            style={{ fontFamily: 'Sora, sans-serif' }}
           >
             {formatAmount(currentAmount)}
-          </button>
+          </span>
+        </button>
+
+        {/* Right zone: level badge + timer */}
+        <div className="flex items-center gap-2 shrink-0">
+          <span className="text-[10px] font-semibold text-[var(--text-secondary)] bg-[var(--bg-card)] px-2 py-1 rounded-full border border-[var(--border-subtle)] whitespace-nowrap">
+            Lvl {currentLevel} · {currentLevel <= 2 ? t.easy : currentLevel <= 5 ? t.medium : currentLevel <= 8 ? t.hard : t.expert}
+          </span>
           {isPlaying && !answerConfirmed && (
-            <TimerRing timeLeft={timeLeft} totalSeconds={totalSeconds} />
+            <TimerRing timeLeft={timeLeft} totalSeconds={totalSeconds} size={40} />
           )}
         </div>
       </div>
@@ -316,51 +329,56 @@ export function PlayScreen() {
         ))}
       </QuestionReveal>
 
-      {/* Confirm button */}
-      <AnimatePresence>
-        {selectedOption !== null && !answerConfirmed && (
-          <motion.div
-            className="px-4 mt-3"
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0 }}
-          >
-            <Button variant="gold" fullWidth onClick={handleConfirm}>
-              {t.lockInAnswer}
-            </Button>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Fun-fact reveal — only shown on CORRECT answers */}
+      {/* Fun-fact reveal — slides up as a fixed bottom overlay */}
       <AnimatePresence>
         {phase === 'answer-revealed' && isCorrectAnswer && (
-          <motion.div
-            className="mx-4 mt-4 glass-card rounded-2xl p-4 border border-[var(--border-subtle)]"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0 }}
-          >
-            {showHints && (
-              <>
-                <p className="text-xs text-[var(--highlight)] font-semibold uppercase tracking-wider mb-1 flex items-center gap-1.5">
-                  <Lightbulb size={13} />
-                  {t.didYouKnow}
-                </p>
-                <p className="text-[var(--text-secondary)] text-sm leading-relaxed">
-                  {question.funFact}
-                </p>
-              </>
-            )}
-            <Button variant="gold" fullWidth onClick={handleContinue} className={showHints ? 'mt-3' : ''}>
-              {t.continueBtn} →
-            </Button>
-          </motion.div>
+          <>
+            {/* subtle backdrop */}
+            <motion.div
+              className="fixed inset-0 z-30 bg-black/30 backdrop-blur-[2px]"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.25 }}
+            />
+            <motion.div
+              className="fixed inset-x-0 bottom-0 z-40 flex flex-col max-w-lg mx-auto px-4 pb-8"
+              initial={{ y: '100%' }}
+              animate={{ y: 0 }}
+              exit={{ y: '100%' }}
+              transition={{ type: 'spring', stiffness: 380, damping: 38 }}
+            >
+              <div
+                className="glass-card rounded-2xl p-5 border border-[var(--highlight)]/30 shadow-[0_-4px_32px_rgba(245,200,66,0.12)]"
+                style={{ background: 'linear-gradient(180deg, rgba(18,16,46,0.94), rgba(8,6,26,0.98))' }}
+              >
+                {/* Drag handle */}
+                <div className="flex justify-center mb-3">
+                  <div className="w-8 h-1 rounded-full bg-white/15" />
+                </div>
+
+                {showHints && (
+                  <>
+                    <p className="text-xs text-[var(--highlight)] font-semibold uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+                      <Lightbulb size={14} />
+                      {t.didYouKnow}
+                    </p>
+                    <p className="text-[var(--text-secondary)] text-sm leading-relaxed mb-4">
+                      {question.funFact}
+                    </p>
+                  </>
+                )}
+                <Button variant="gold" fullWidth onClick={handleContinue}>
+                  {t.continueBtn} →
+                </Button>
+              </div>
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
 
       {/* Lifelines */}
-      <div className="flex justify-center gap-3 px-4 mt-4 pb-6">
+      <div className="flex justify-center gap-2 px-4 mt-auto pb-3">
         <LifelineButton id="fifty-fifty" used={lifelines['fifty-fifty']} onClick={handleFiftyFifty} disabled={phase !== 'playing' || answerConfirmed} />
         <LifelineButton id="ask-ai" used={lifelines['ask-ai']} onClick={handleAskAi} disabled={phase !== 'playing' || answerConfirmed} />
         <LifelineButton id="audience-poll" used={lifelines['audience-poll']} onClick={handleAudiencePoll} disabled={phase !== 'playing' || answerConfirmed} />
@@ -368,8 +386,9 @@ export function PlayScreen() {
       </div>
       </div>{/* end main content column */}
 
-      {/* Compact ladder sidebar */}
-      <div className="shrink-0 border-l border-[var(--border-subtle)] bg-[var(--bg-secondary)]/20">
+      {/* Compact ladder sidebar — hidden on phone-width viewports so it never
+          squeezes the question column; full ladder stays reachable via the prize marquee tap */}
+      <div className="hidden sm:block shrink-0 border-l border-[var(--border-subtle)] bg-[var(--bg-secondary)]/20">
         <CompactLadder
           currentQuestion={currentQuestion}
           currentLevel={currentLevel}
@@ -378,14 +397,23 @@ export function PlayScreen() {
       </div>
 
       {/* Milestone modal */}
-      <Modal open={phase === 'milestone'} title={<span className="flex items-center gap-2"><Trophy size={20} className="text-gold" />{t.levelComplete}</span>}>
+      <Modal
+        open={phase === 'milestone'}
+        title={<span className="flex items-center gap-2"><Trophy size={20} className="text-gold" />{t.levelComplete}</span>}
+        panelStyle={{ background: 'linear-gradient(180deg, rgba(18,16,46,0.92), rgba(8,6,26,0.98))' }}
+      >
         <div className="text-center flex flex-col gap-4">
           <p className="text-[var(--text-secondary)]">
             {t.level} <strong className="text-[var(--text-primary)]">{currentLevel}</strong>
           </p>
           <div className="glass-card rounded-xl p-4">
             <p className="text-xs text-[var(--text-muted)] mb-1">{t.youCanBank}</p>
-            <p className="text-3xl font-black text-gold">{formatAmount(PRIZE_LADDER[currentQuestion - 1]?.amount ?? 0)}</p>
+            <CountUpAmount
+              key={currentQuestion}
+              amount={PRIZE_LADDER[currentQuestion - 1]?.amount ?? 0}
+              formatter={formatAmount}
+              className="block text-3xl font-black text-gold"
+            />
           </div>
           {currentLevel < 10 && (
             <p className="text-xs text-[var(--text-muted)] bg-amber-500/10 border border-amber-500/20 px-3 py-2 rounded-lg">
@@ -404,27 +432,55 @@ export function PlayScreen() {
       </Modal>
 
       {/* Prize ladder */}
-      <Modal open={showLadder} onClose={() => setShowLadder(false)} title={t.prizeLadder}>
+      <Modal
+        open={showLadder}
+        onClose={() => setShowLadder(false)}
+        title={t.prizeLadder}
+        panelStyle={{ background: 'linear-gradient(180deg, rgba(18,16,46,0.92), rgba(8,6,26,0.98))' }}
+      >
         <PrizeLadder currentQuestion={currentQuestion} currentLevel={currentLevel} bankedAmount={bankedAmount} />
         <Button variant="outline" fullWidth onClick={() => setShowLadder(false)} className="mt-4">{t.close}</Button>
       </Modal>
 
       {/* Exit confirmation */}
-      <Modal open={showExitModal} onClose={() => setShowExitModal(false)} title={t.quitGame}>
-        <div className="flex flex-col gap-4">
-          <p className="text-[var(--text-secondary)] text-sm">
-            {t.areYouSureQuit}
-            {bankedAmount > 0 && ` (${formatAmount(bankedAmount)})`}
-          </p>
-          <div className="flex gap-3">
-            <Button variant="outline" fullWidth onClick={() => setShowExitModal(false)}>{t.keepPlaying}</Button>
-            <Button variant="danger" fullWidth onClick={handleQuitConfirmed}>{t.quit}</Button>
+      <Modal
+        open={showExitModal}
+        onClose={() => setShowExitModal(false)}
+        panelStyle={{ background: 'linear-gradient(180deg, rgba(18,16,46,0.92), rgba(8,6,26,0.98))' }}
+      >
+        <div className="flex flex-col items-center gap-3 text-center">
+          {/* Warning icon */}
+          <div className="w-11 h-11 rounded-xl bg-red-500/10 border border-red-500/20 flex items-center justify-center">
+            <AlertTriangle size={22} className="text-red-400" />
+          </div>
+
+          <div>
+            <h3 className="text-base font-bold text-[var(--text-primary)] mb-0.5" style={{ fontFamily: 'Sora' }}>
+              {t.quitGame}
+            </h3>
+            <p className="text-[var(--text-secondary)] text-xs">
+              {t.areYouSureQuit}
+            </p>
+            {bankedAmount > 0 && (
+              <p className="mt-1.5 text-xs font-semibold text-[var(--highlight)]">
+                You'll forfeit {formatAmount(bankedAmount)}
+              </p>
+            )}
+          </div>
+
+          <div className="flex gap-2 w-full">
+            <Button variant="ghost" size="sm" fullWidth onClick={() => setShowExitModal(false)}>
+              {t.keepPlaying}
+            </Button>
+            <Button variant="danger" size="sm" fullWidth onClick={handleQuitConfirmed}>
+              {t.quit}
+            </Button>
           </div>
         </div>
       </Modal>
 
       {/* Ask AI modal */}
-      <Modal open={showAiModal} onClose={() => setShowAiModal(false)} title={<span className="flex items-center gap-2"><Bot size={18} />{t.aiSuggestion}</span>}>
+      <Modal open={showAiModal} onClose={() => setShowAiModal(false)} title={<span className="flex items-center gap-2"><Bot size={18} />{t.aiSuggestion}</span>} panelStyle={{ background: 'linear-gradient(180deg, rgba(18,16,46,0.92), rgba(8,6,26,0.98))' }}>
         {aiSuggestion && question && (
           <div className="flex flex-col gap-3">
             <p className="text-[var(--text-secondary)] text-sm">{aiSuggestion.reasoning}</p>
@@ -452,7 +508,7 @@ export function PlayScreen() {
       </Modal>
 
       {/* Audience poll modal */}
-      <Modal open={showPollModal} onClose={() => setShowPollModal(false)} title={<span className="flex items-center gap-2"><BarChart3 size={18} />{t.audiencePollTitle}</span>}>
+      <Modal open={showPollModal} onClose={() => setShowPollModal(false)} title={<span className="flex items-center gap-2"><BarChart3 size={18} />{t.audiencePollTitle}</span>} panelStyle={{ background: 'linear-gradient(180deg, rgba(18,16,46,0.92), rgba(8,6,26,0.98))' }}>
         {audiencePoll && question && (
           <div className="flex flex-col gap-3">
             <p className="text-[var(--text-muted)] text-xs">{t.audienceVoters}</p>
@@ -491,9 +547,12 @@ export function PlayScreen() {
         onClose={() => { setShowSecondChanceAd(false); setShowWrongModal(true) }}
       />
 
-      {/* Wrong answer bottom sheet */}
+      {/* Wrong answer modal */}
       <WrongAnswerModal
         open={showWrongModal}
+        correctAnswer={question?.options[question?.correctIndex]}
+        yourAnswer={selectedOption !== null && selectedOption !== undefined ? question?.options[selectedOption] : undefined}
+        bankedAmount={bankedAmount}
         onWatchAd={handleWatchSecondChanceAd}
         onGiveUp={handleGiveUp}
       />

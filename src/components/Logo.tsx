@@ -25,8 +25,8 @@ export function Logo({ size = 48, animated = false, className = '' }: Props) {
         style={{
           width: svgSize * 1.2,
           height: svgSize * 1.2,
-          border: `${2 * scale}px solid rgba(245,200,66,0.2)`,
-          boxShadow: '0 0 30px rgba(245,200,66,0.15), inset 0 0 30px rgba(245,200,66,0.05)',
+          border: `${2 * scale}px solid color-mix(in srgb, var(--gold-start) 20%, transparent)`,
+          boxShadow: '0 0 30px color-mix(in srgb, var(--gold-start) 15%, transparent), inset 0 0 30px color-mix(in srgb, var(--gold-start) 5%, transparent)',
         }}
         variants={ringVariants}
         animate={animated ? 'animate' : undefined}
@@ -44,14 +44,14 @@ export function Logo({ size = 48, animated = false, className = '' }: Props) {
       >
         <defs>
           <linearGradient id="logoGold" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#f5c842" />
-            <stop offset="0.5" stopColor="#e8a020" />
-            <stop offset="1" stopColor="#c97c10" />
+            <stop style={{ stopColor: 'var(--gold-start)' }} />
+            <stop offset="0.5" style={{ stopColor: 'var(--gold-mid)' }} />
+            <stop offset="1" style={{ stopColor: 'var(--gold-end)' }} />
           </linearGradient>
           <linearGradient id="logoGoldLight" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#fde68a" />
-            <stop offset="0.5" stopColor="#f5c842" />
-            <stop offset="1" stopColor="#e8a020" />
+            <stop style={{ stopColor: 'color-mix(in srgb, var(--gold-start) 60%, white)' }} />
+            <stop offset="0.5" style={{ stopColor: 'var(--gold-start)' }} />
+            <stop offset="1" style={{ stopColor: 'var(--gold-mid)' }} />
           </linearGradient>
           <filter id="logoGlow">
             <feGaussianBlur stdDeviation="1.5" result="blur" />

@@ -25,6 +25,7 @@ interface GameState {
   currentQuestion: number
   levelQuestionIndex: number
   currentLevel: GameLevel
+  peakLevel: GameLevel
   levelQuestions: Question[]
   bankedAmount: number
   lifelines: LifelineState
@@ -63,6 +64,7 @@ export const useGameStore = create<GameState>()((set, get) => ({
   currentQuestion: 1,
   levelQuestionIndex: 0,
   currentLevel: 1,
+  peakLevel: 1,
   levelQuestions: [],
   bankedAmount: 0,
   lifelines: freshLifelines(),
@@ -87,6 +89,7 @@ export const useGameStore = create<GameState>()((set, get) => ({
       currentQuestion: 1,
       levelQuestionIndex: 0,
       currentLevel: 1,
+      peakLevel: 1,
       levelQuestions,
       bankedAmount: 0,
       lifelines: freshLifelines(),
@@ -206,6 +209,7 @@ export const useGameStore = create<GameState>()((set, get) => ({
     set({
       promotions: state.promotions + 1,
       currentLevel: newLevel,
+      peakLevel: Math.max(state.peakLevel, newLevel) as GameLevel,
       currentQuestion: currentQuestion + 1,
       levelQuestionIndex: 0,
       levelQuestions: newLevelQuestions,
@@ -260,6 +264,7 @@ export const useGameStore = create<GameState>()((set, get) => ({
       currentQuestion: 1,
       levelQuestionIndex: 0,
       currentLevel: 1,
+      peakLevel: 1,
       levelQuestions: [],
       bankedAmount: 0,
       lifelines: freshLifelines(),

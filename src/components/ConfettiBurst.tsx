@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback } from 'react'
+import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 
 interface Particle {
@@ -42,11 +42,12 @@ function generateParticles(centerX: number, centerY: number): Particle[] {
 interface Props {
   active: boolean
   onComplete?: () => void
+  label?: string
 }
 
 const DURATION = 2500
 
-export function ConfettiBurst({ active, onComplete }: Props) {
+export function ConfettiBurst({ active, onComplete, label = 'Level Complete!' }: Props) {
   const [particles, setParticles] = useState<Particle[]>([])
   const [show, setShow] = useState(false)
 
@@ -92,7 +93,7 @@ export function ConfettiBurst({ active, onComplete }: Props) {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.8, times: [0, 0.08, 1] }}
             style={{
-              background: 'radial-gradient(ellipse at center, rgba(245,200,66,0.4) 0%, transparent 70%)',
+              background: 'radial-gradient(ellipse at center, color-mix(in srgb, var(--gold-start) 40%, transparent) 0%, transparent 70%)',
             }}
           />
 
@@ -134,26 +135,28 @@ export function ConfettiBurst({ active, onComplete }: Props) {
           })}
 
           {/* Center burst text */}
-          <motion.div
-            className="absolute inset-0 flex items-center justify-center"
-            initial={{ opacity: 0, scale: 0.3 }}
-            animate={{ opacity: [0, 0.9, 0.9, 0], scale: [0.3, 1.15, 1, 0.8] }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 2, times: [0, 0.08, 0.15, 1] }}
-          >
-            <span
-              className="text-4xl font-black tracking-tight"
-              style={{
-                fontFamily: 'Sora, sans-serif',
-                background: 'linear-gradient(135deg, var(--gold-start), var(--gold-end))',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                textShadow: '0 0 60px var(--glow)',
-              }}
+          {label && (
+            <motion.div
+              className="absolute inset-0 flex items-center justify-center"
+              initial={{ opacity: 0, scale: 0.3 }}
+              animate={{ opacity: [0, 0.9, 0.9, 0], scale: [0.3, 1.15, 1, 0.8] }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 2, times: [0, 0.08, 0.15, 1] }}
             >
-              Level Complete!
-            </span>
-          </motion.div>
+              <span
+                className="text-4xl font-black tracking-tight"
+                style={{
+                  fontFamily: 'Sora, sans-serif',
+                  background: 'linear-gradient(135deg, var(--gold-start), var(--gold-end))',
+                  WebkitBackgroundClip: 'text',
+                  WebkitTextFillColor: 'transparent',
+                  textShadow: '0 0 60px var(--glow)',
+                }}
+              >
+                {label}
+              </span>
+            </motion.div>
+          )}
         </div>
       )}
     </AnimatePresence>

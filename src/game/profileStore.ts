@@ -11,6 +11,7 @@ export interface GameResult {
   correctAnswers: number
   promotions: number
   demotions: number
+  levelReached: number
   categoryBreakdown: Record<string, { correct: number; total: number }>
 }
 
@@ -20,6 +21,7 @@ interface ProfileState {
   isProfileSet: boolean
   totalGamesPlayed: number
   highestWinnings: number
+  highestLevelReached: number
   totalCorrect: number
   totalQuestions: number
   totalPromotions: number
@@ -39,6 +41,7 @@ export const useProfileStore = create<ProfileState>()(
       isProfileSet: false,
       totalGamesPlayed: 0,
       highestWinnings: 0,
+      highestLevelReached: 1,
       totalCorrect: 0,
       totalQuestions: 0,
       totalPromotions: 0,
@@ -55,6 +58,7 @@ export const useProfileStore = create<ProfileState>()(
         set({
           totalGamesPlayed: state.totalGamesPlayed + 1,
           highestWinnings: isNewBest ? result.winnings : state.highestWinnings,
+          highestLevelReached: Math.max(state.highestLevelReached, result.levelReached),
           totalCorrect: state.totalCorrect + result.correctAnswers,
           totalQuestions: state.totalQuestions + result.questionsAnswered,
           totalPromotions: state.totalPromotions + result.promotions,
@@ -71,6 +75,7 @@ export const useProfileStore = create<ProfileState>()(
           country: '',
           totalGamesPlayed: 0,
           highestWinnings: 0,
+          highestLevelReached: 1,
           totalCorrect: 0,
           totalQuestions: 0,
           totalPromotions: 0,

@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { Coins } from 'lucide-react'
 import { PRIZE_LADDER, TOTAL_LEVELS, formatAmount, type GameLevel } from '../game/prizeLadder'
 
 interface Props {
@@ -17,15 +18,9 @@ const TIER_LABEL: Record<number, string> = {
 const ALL_LEVELS = Array.from({ length: TOTAL_LEVELS }, (_, i) => TOTAL_LEVELS - i) as GameLevel[]
 
 export function PrizeLadder({ currentQuestion, currentLevel, bankedAmount }: Props) {
-  const nearbyLevels = currentLevel
-    ? ALL_LEVELS.filter((l) => Math.abs(l - currentLevel) <= 2)
-    : ALL_LEVELS
-
-  const levelsToShow = currentLevel ? nearbyLevels : ALL_LEVELS
-
   return (
     <div className="flex flex-col gap-0.5 w-full max-h-[60vh] overflow-y-auto">
-      {levelsToShow.map((lvl) => {
+      {ALL_LEVELS.map((lvl) => {
         const rungs = PRIZE_LADDER.filter((r) => r.level === lvl).reverse()
         const isCurrentLevel = lvl === currentLevel
         return (
@@ -69,8 +64,11 @@ export function PrizeLadder({ currentQuestion, currentLevel, bankedAmount }: Pro
       })}
 
       {bankedAmount > 0 && (
-        <div className="mt-1 px-2 py-1.5 rounded-lg bg-green-500/10 border border-green-500/20 text-xs text-green-400 flex justify-between">
-          <span>Banked</span>
+        <div className="mt-1 px-3 py-2 rounded-lg bg-green-500/10 border border-green-500/20 text-xs text-green-400 flex items-center justify-between">
+          <span className="flex items-center gap-1.5">
+            <Coins size={13} />
+            Banked
+          </span>
           <span className="font-bold">{formatAmount(bankedAmount)}</span>
         </div>
       )}

@@ -31,7 +31,7 @@ export function BottomNav() {
                   active ? 'bg-[var(--accent-mid)]/20 text-[var(--accent-start)]' : 'text-[var(--text-muted)]',
                 ].join(' ')}
               >
-                <Icon size={19} />
+                <Icon size={20} />
               </span>
               <span className={['text-[10px] font-medium', active ? 'text-[var(--accent-start)]' : 'text-[var(--text-muted)]'].join(' ')}>
                 {label}

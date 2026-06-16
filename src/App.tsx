@@ -1,8 +1,10 @@
 import { useEffect } from 'react'
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
+import { AnimatePresence } from 'framer-motion'
 import { useSettingsStore } from './game/settingsStore'
 import { useGameStore } from './game/gameStore'
 import { RTL_LANGUAGES } from './i18n/types'
+import { PageTransition } from './components/PageTransition'
 import { SplashScreen } from './screens/SplashScreen'
 import { ProfileSetupScreen } from './screens/ProfileSetupScreen'
 import { HomeScreen } from './screens/HomeScreen'
@@ -45,20 +47,29 @@ function PlayRouter() {
   return <PlayScreen />
 }
 
+function AnimatedRoutes() {
+  const location = useLocation()
+  return (
+    <AnimatePresence mode="wait" initial={false}>
+      <Routes location={location} key={location.pathname}>
+        <Route path="/" element={<PageTransition><SplashScreen /></PageTransition>} />
+        <Route path="/setup" element={<PageTransition><ProfileSetupScreen /></PageTransition>} />
+        <Route path="/home" element={<PageTransition><HomeScreen /></PageTransition>} />
+        <Route path="/play" element={<PageTransition><PlayRouter /></PageTransition>} />
+        <Route path="/game-over" element={<PageTransition><GameOverScreen /></PageTransition>} />
+        <Route path="/leaderboard" element={<PageTransition><LeaderboardScreen /></PageTransition>} />
+        <Route path="/settings" element={<PageTransition><SettingsScreen /></PageTransition>} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </AnimatePresence>
+  )
+}
+
 export default function App() {
   return (
     <BrowserRouter>
       <ThemeProvider>
-        <Routes>
-          <Route path="/" element={<SplashScreen />} />
-          <Route path="/setup" element={<ProfileSetupScreen />} />
-          <Route path="/home" element={<HomeScreen />} />
-          <Route path="/play" element={<PlayRouter />} />
-          <Route path="/game-over" element={<GameOverScreen />} />
-          <Route path="/leaderboard" element={<LeaderboardScreen />} />
-          <Route path="/settings" element={<SettingsScreen />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
+        <AnimatedRoutes />
       </ThemeProvider>
     </BrowserRouter>
   )

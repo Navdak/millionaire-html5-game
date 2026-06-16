@@ -48,7 +48,7 @@ export function TypewriterText({ text, speed = 28, onComplete, className = '' }:
   }, [text])
 
   return (
-    <span className={className}>
+    <span className={`inline ${className}`}>
       {displayed}
       {cursor && (
         <span

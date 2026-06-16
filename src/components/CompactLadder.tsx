@@ -1,6 +1,7 @@
 import { useRef, useEffect } from 'react'
 import { motion } from 'framer-motion'
-import { PRIZE_LADDER, MILESTONE_AMOUNTS, formatAmount, TOTAL_LEVELS, type GameLevel } from '../game/prizeLadder'
+import { ChevronRight } from 'lucide-react'
+import { PRIZE_LADDER, QUESTIONS_PER_LEVEL, levelStartQuestion, type GameLevel } from '../game/prizeLadder'
 
 interface Props {
   currentQuestion: number
@@ -11,117 +12,76 @@ interface Props {
 export function CompactLadder({ currentQuestion, currentLevel, onClick }: Props) {
   const scrollRef = useRef<HTMLDivElement>(null)
 
-  // Auto-scroll to keep current rung in view
+  // Auto-scroll to keep the current rung in view
   useEffect(() => {
     const el = scrollRef.current
     if (!el) return
-    const currentRung = el.querySelector('[data-current="true"]')
-    if (currentRung) {
-      currentRung.scrollIntoView({ block: 'center', behavior: 'smooth' })
+    const currentDot = el.querySelector('[data-current="true"]')
+    if (currentDot) {
+      currentDot.scrollIntoView({ block: 'center', behavior: 'smooth' })
     }
   }, [currentQuestion])
 
-  // Show milestones plus a few rungs around current position
-  const visibleRungs = PRIZE_LADDER.filter((rung) => {
-    const isMilestone = rung.isMilestone
-    const isNearby = Math.abs(rung.question - currentQuestion) <= 2
-    return isMilestone || isNearby
-  })
-
-  // Deduplicate (a rung can be both milestone and nearby)
-  const seen = new Set<number>()
-  const uniqueRungs = visibleRungs.filter((r) => {
-    if (seen.has(r.question)) return false
-    seen.add(r.question)
-    return true
-  }).sort((a, b) => b.question - a.question) // highest at top
+  // Just the climb within the current level — the only part that's relevant
+  // to the player's immediate decision. Highest rung (milestone) at the top.
+  const start = levelStartQuestion(currentLevel)
+  const rungs = PRIZE_LADDER.slice(start - 1, start - 1 + QUESTIONS_PER_LEVEL).reverse()
 
   return (
-    <motion.div
-      className="relative flex flex-col items-center py-2 cursor-pointer"
+    <motion.button
+      onClick={onClick}
+      className="relative flex flex-col items-center justify-center h-full py-3 px-3 cursor-pointer"
       initial={{ opacity: 0, x: 20 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ delay: 0.4, duration: 0.4 }}
-      onClick={onClick}
       aria-label="Prize ladder — tap to expand"
     >
-      {/* Header label */}
-      <span className="text-[9px] uppercase tracking-widest text-[var(--text-muted)] mb-2 font-semibold">
-        Ladder
-      </span>
-
-      {/* Rungs */}
       <div
         ref={scrollRef}
-        className="flex flex-col gap-0.5 max-h-[45vh] overflow-y-auto scrollbar-none pr-1"
+        className="relative flex flex-col items-center gap-2.5 max-h-[48vh] overflow-y-auto scrollbar-none py-1"
       >
-        {uniqueRungs.map((rung) => {
+        {/* Connecting rail */}
+        <div className="absolute top-2 bottom-2 w-px bg-[var(--border-subtle)]" />
+
+        {rungs.map((rung) => {
           const isCurrent = rung.question === currentQuestion
           const isPast = rung.question < currentQuestion
           const isMilestone = rung.isMilestone
-          const isLevelStart = rung.question === (rung.level - 1) * 10 + 1
+          const dotSize = isMilestone ? 12 : 8
 
           return (
-            <motion.div
+            <motion.span
               key={rung.question}
               data-current={isCurrent ? 'true' : undefined}
-              className={[
-                'flex items-center gap-1.5 px-2 py-1 rounded-md text-[10px] transition-all whitespace-nowrap',
-                isCurrent
-                  ? 'bg-[var(--highlight)]/20 border border-[var(--highlight)]/60 text-[var(--highlight)] font-bold scale-105'
-                  : isPast
-                  ? 'text-[var(--text-muted)] opacity-40'
-                  : 'text-[var(--text-secondary)]',
-                isMilestone && !isCurrent && !isPast
-                  ? 'border-l-2 border-l-[var(--gold-start)]/50'
-                  : '',
-              ].join(' ')}
-              animate={isCurrent ? {
-                boxShadow: [
-                  '0 0 4px var(--glow)',
-                  '0 0 12px var(--glow)',
-                  '0 0 4px var(--glow)',
-                ],
-              } : {}}
-              transition={{ duration: 1.8, repeat: Infinity }}
+              className="relative z-10 flex items-center justify-center shrink-0"
+              style={{ width: dotSize, height: dotSize }}
+              animate={isCurrent ? { scale: [1, 1.35, 1] } : {}}
+              transition={{ duration: 1.4, repeat: Infinity, ease: 'easeInOut' }}
             >
-              {/* Level indicator dot */}
-              {isLevelStart && (
-                <span
-                  className="w-1.5 h-1.5 rounded-full shrink-0"
-                  style={{
-                    background: isCurrent
-                      ? 'var(--highlight)'
-                      : 'var(--text-muted)',
-                  }}
-                />
-              )}
-              {!isLevelStart && <span className="w-1.5 shrink-0" />}
-
-              {/* Amount */}
-              <span className={isMilestone ? 'text-gold font-semibold' : ''}>
-                {formatAmount(rung.amount)}
-              </span>
-
-              {/* Current marker */}
-              {isCurrent && (
-                <motion.span
-                  className="text-[var(--highlight)] text-[8px] ml-0.5"
-                  animate={{ opacity: [1, 0.3, 1] }}
-                  transition={{ duration: 1, repeat: Infinity }}
-                >
-                  ◀
-                </motion.span>
-              )}
-            </motion.div>
+              <span
+                className="absolute inset-0 rounded-full"
+                style={{
+                  background: isCurrent
+                    ? 'var(--highlight)'
+                    : isMilestone
+                    ? 'var(--gold-start)'
+                    : isPast
+                    ? 'var(--text-muted)'
+                    : 'var(--border-subtle)',
+                  opacity: isPast && !isCurrent ? 0.35 : 1,
+                  boxShadow: isCurrent
+                    ? '0 0 10px var(--glow)'
+                    : isMilestone
+                    ? '0 0 6px color-mix(in srgb, var(--gold-start) 40%, transparent)'
+                    : 'none',
+                }}
+              />
+            </motion.span>
           )
         })}
       </div>
 
-      {/* Tap hint */}
-      <span className="text-[8px] text-[var(--text-muted)] mt-2 opacity-60">
-        Tap to expand
-      </span>
-    </motion.div>
+      <ChevronRight size={12} className="text-[var(--text-muted)] mt-2 opacity-50 shrink-0" />
+    </motion.button>
   )
 }

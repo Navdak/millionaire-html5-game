@@ -4,7 +4,7 @@ import { motion } from 'framer-motion'
 import {
   ArrowLeft, Settings, Volume2, Music, Smartphone, Trash2, Info, Mail, Users,
   Moon, Zap, Sparkles, Smile, Target, Flame, Coins, Heart, Lightbulb,
-  Shield, FileText, HelpCircle, ChevronRight,
+  Shield, FileText, HelpCircle,
 } from 'lucide-react'
 import { useSettingsStore, type Theme, type Difficulty } from '../game/settingsStore'
 import { useProfileStore } from '../game/profileStore'
@@ -26,22 +26,29 @@ function Toggle({ value, onChange, label, icon }: {
         <span className="text-[var(--text-muted)]">{icon}</span>
         {label}
       </span>
-      <button
+      <motion.button
         onClick={() => onChange(!value)}
+        whileTap={{ scale: 0.92 }}
         className={[
-          'w-12 h-6 rounded-full transition-all duration-300 relative',
+          'w-12 h-6 rounded-full transition-colors duration-300 relative',
           value ? 'bg-[var(--accent-mid)]' : 'bg-[var(--bg-card)]',
         ].join(' ')}
+        style={{
+          boxShadow: value
+            ? 'inset 0 2px 4px rgba(0,0,0,0.25)'
+            : 'inset 0 2px 4px rgba(0,0,0,0.35)',
+        }}
         aria-label={label}
         role="switch"
         aria-checked={value}
       >
         <motion.div
-          className="w-5 h-5 rounded-full bg-white shadow absolute top-0.5"
+          className="w-5 h-5 rounded-full bg-white absolute top-0.5"
+          style={{ boxShadow: '0 1px 3px rgba(0,0,0,0.4), 0 0 0 1px rgba(0,0,0,0.05)' }}
           animate={{ left: value ? '26px' : '2px' }}
           transition={{ type: 'spring', stiffness: 500, damping: 30 }}
         />
-      </button>
+      </motion.button>
     </div>
   )
 }
@@ -84,24 +91,32 @@ function ListRow({ icon, label, onClick, href, danger }: {
   href?: string
   danger?: boolean
 }) {
-  const rowClass = "w-full flex items-center justify-between py-3 border-b border-[var(--border-subtle)] last:border-b-0 text-left"
+  const rowClass = "w-full flex items-center justify-between py-2.5 px-2 -mx-2 rounded-xl border-b border-[var(--border-subtle)] last:border-b-0 text-left transition-colors hover:bg-[var(--bg-card-hover)]"
   const content = (
     <>
       <span className={[
-        'flex items-center gap-2 text-sm',
+        'flex items-center gap-3 text-sm',
         danger ? 'text-red-400' : 'text-[var(--text-primary)]',
       ].join(' ')}>
-        <span className={danger ? 'text-red-400' : 'text-[var(--text-muted)]'}>{icon}</span>
+        <span className={[
+          'w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0',
+          danger ? 'bg-red-500/10 text-red-400' : 'bg-[var(--bg-card)] text-[var(--text-muted)]',
+        ].join(' ')}>
+          {icon}
+        </span>
         {label}
       </span>
-      <ChevronRight size={16} className="text-[var(--text-muted)]" />
     </>
   )
 
   if (href) {
-    return <a href={href} className={rowClass}>{content}</a>
+    return (
+      <motion.a href={href} whileTap={{ scale: 0.98 }} className={rowClass}>{content}</motion.a>
+    )
   }
-  return <button onClick={onClick} className={rowClass}>{content}</button>
+  return (
+    <motion.button onClick={onClick} whileTap={{ scale: 0.98 }} className={rowClass}>{content}</motion.button>
+  )
 }
 
 function OptionGroup<T extends string>({
@@ -119,11 +134,13 @@ function OptionGroup<T extends string>({
         {options.map((o) => {
           const active = value === o.id
           return (
-            <button
+            <motion.button
               key={o.id}
               onClick={() => onChange(o.id)}
+              whileTap={{ scale: 0.94 }}
+              transition={{ type: 'spring', stiffness: 500, damping: 25 }}
               className={[
-                'flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-sm font-medium transition-all border',
+                'flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-sm font-medium transition-colors border',
                 active
                   ? 'bg-[var(--highlight)]/20 border-[var(--highlight)]/50 text-[var(--highlight)]'
                   : 'border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--highlight)]/30 hover:text-[var(--text-primary)]',
@@ -133,7 +150,7 @@ function OptionGroup<T extends string>({
                 {o.icon}
               </span>
               {o.label}
-            </button>
+            </motion.button>
           )
         })}
       </div>
@@ -150,11 +167,13 @@ function LanguagePicker({ value, onChange }: { value: Language; onChange: (v: La
       <p className="text-[var(--text-muted)] text-xs uppercase tracking-wider mb-3">{t.language}</p>
       <div className="grid grid-cols-2 gap-2">
         {langs.map(([code, meta]) => (
-          <button
+          <motion.button
             key={code}
             onClick={() => onChange(code)}
+            whileTap={{ scale: 0.96 }}
+            transition={{ type: 'spring', stiffness: 500, damping: 25 }}
             className={[
-              'flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-medium transition-all border text-left',
+              'flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-medium transition-colors border text-left',
               value === code
                 ? 'bg-[var(--highlight)]/20 border-[var(--highlight)]/50 text-[var(--highlight)]'
                 : 'border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--highlight)]/30',
@@ -162,7 +181,7 @@ function LanguagePicker({ value, onChange }: { value: Language; onChange: (v: La
           >
             <span className="text-base leading-none">{meta.flag}</span>
             <span className="truncate">{meta.native}</span>
-          </button>
+          </motion.button>
         ))}
       </div>
     </div>
@@ -193,13 +212,16 @@ export function SettingsScreen() {
   return (
     <div className="min-h-screen flex flex-col bg-[var(--bg-primary)] max-w-md mx-auto">
       <div className="flex items-center gap-3 px-4 pt-6 pb-4">
-        <button
+        <motion.button
           onClick={() => navigate(-1)}
-          className="w-10 h-10 rounded-xl glass-card flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.92 }}
+          transition={{ type: 'spring', stiffness: 500, damping: 25 }}
+          className="btn-tactile-outline w-10 h-10 rounded-xl glass-card flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
           aria-label="Back"
         >
           <ArrowLeft size={20} />
-        </button>
+        </motion.button>
         <div className="flex items-center gap-2 flex-1">
           <Settings size={18} className="text-[var(--accent-start)]" />
           <h1 className="text-xl font-bold text-[var(--text-primary)]" style={{ fontFamily: 'Sora' }}>
@@ -281,7 +303,7 @@ export function SettingsScreen() {
       </div>
 
       {/* Privacy / Terms placeholder modal */}
-      <Modal open={infoModal !== null} onClose={() => setInfoModal(null)} title={infoModal === 'privacy' ? t.privacyPolicy : t.termsConditions}>
+      <Modal open={infoModal !== null} onClose={() => setInfoModal(null)} title={infoModal === 'privacy' ? t.privacyPolicy : t.termsConditions} panelStyle={{ background: 'linear-gradient(180deg, rgba(18,16,46,0.88), rgba(8,6,26,0.94))' }}>
         <div className="flex flex-col gap-4">
           <p className="text-[var(--text-secondary)] text-sm leading-relaxed">
             {infoModal === 'privacy' ? t.privacyPolicyBody : t.termsConditionsBody}
@@ -291,7 +313,7 @@ export function SettingsScreen() {
       </Modal>
 
       {/* Reset progress modal */}
-      <Modal open={showResetModal} onClose={() => setShowResetModal(false)} title={t.resetProgressQ}>
+      <Modal open={showResetModal} onClose={() => setShowResetModal(false)} title={t.resetProgressQ} panelStyle={{ background: 'linear-gradient(180deg, rgba(18,16,46,0.88), rgba(8,6,26,0.94))' }}>
         <div className="flex flex-col gap-4">
           <p className="text-[var(--text-secondary)] text-sm">{t.resetWarning}</p>
           <div className="flex gap-3">
@@ -302,7 +324,7 @@ export function SettingsScreen() {
       </Modal>
 
       {/* Credits modal */}
-      <Modal open={showCreditsModal} onClose={() => setShowCreditsModal(false)} title={t.creditsTitle}>
+      <Modal open={showCreditsModal} onClose={() => setShowCreditsModal(false)} title={t.creditsTitle} panelStyle={{ background: 'linear-gradient(180deg, rgba(18,16,46,0.88), rgba(8,6,26,0.94))' }}>
         <div className="flex flex-col gap-5">
           <div className="flex items-center gap-3">
             <div

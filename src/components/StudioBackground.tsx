@@ -4,9 +4,9 @@ import { motion } from 'framer-motion'
 const SPOTLIGHT_BEAMS = 5
 const FLOATING_PARTICLES = 18
 const PARTICLE_COLORS = [
-  'rgba(245,200,66,0.6)',
-  'rgba(245,200,66,0.3)',
-  'rgba(99,102,241,0.4)',
+  'color-mix(in srgb, var(--gold-start) 60%, transparent)',
+  'color-mix(in srgb, var(--gold-start) 30%, transparent)',
+  'color-mix(in srgb, var(--accent-start) 40%, transparent)',
   'rgba(255,255,255,0.15)',
 ]
 
@@ -23,9 +23,9 @@ function SpotlightBeam({ index }: { index: number }) {
         left: `${left}%`,
         height: '120%',
         background: `linear-gradient(180deg,
-          rgba(245,200,66,0.12) 0%,
-          rgba(245,200,66,0.06) 30%,
-          rgba(99,102,241,0.03) 60%,
+          color-mix(in srgb, var(--gold-start) 12%, transparent) 0%,
+          color-mix(in srgb, var(--gold-start) 6%, transparent) 30%,
+          color-mix(in srgb, var(--accent-start) 3%, transparent) 60%,
           transparent 100%)`,
         transform: `rotate(${angle}deg)`,
         filter: 'blur(30px)',
@@ -85,9 +85,9 @@ function StageFloor() {
         className="absolute inset-0"
         style={{
           background: `
-            radial-gradient(ellipse 80% 100% at 50% 100%, rgba(245,200,66,0.08) 0%, transparent 70%),
-            radial-gradient(ellipse 60% 80% at 50% 100%, rgba(99,102,241,0.06) 0%, transparent 60%),
-            linear-gradient(0deg, rgba(245,200,66,0.04) 0%, transparent 50%)
+            radial-gradient(ellipse 80% 100% at 50% 100%, color-mix(in srgb, var(--gold-start) 8%, transparent) 0%, transparent 70%),
+            radial-gradient(ellipse 60% 80% at 50% 100%, color-mix(in srgb, var(--accent-start) 6%, transparent) 0%, transparent 60%),
+            linear-gradient(0deg, color-mix(in srgb, var(--gold-start) 4%, transparent) 0%, transparent 50%)
           `,
         }}
       />
@@ -100,7 +100,7 @@ function StageFloor() {
             bottom: `${i * 5}%`,
             width: `${60 + i * 15}%`,
             height: 1,
-            background: `rgba(245,200,66,${0.06 - i * 0.008})`,
+            background: `color-mix(in srgb, var(--gold-start) ${(0.06 - i * 0.008) * 100}%, transparent)`,
             filter: `blur(${1 + i * 0.5}px)`,
           }}
         />
@@ -109,7 +109,18 @@ function StageFloor() {
   )
 }
 
-export function StudioBackground() {
+interface Props {
+  /** Photographic stage backdrop. Omit to keep the painted-only look (Splash). */
+  image?: string
+  /** Visibility of the image itself before the darkening overlay is applied. */
+  imageOpacity?: number
+  /** Softens the photo so it reads as atmosphere, not a sharp photograph. */
+  imageBlur?: number
+  /** How strongly the center/edges fade back to --bg-primary, protecting card legibility. */
+  overlayStrength?: number
+}
+
+export function StudioBackground({ image, imageOpacity = 0.2, imageBlur = 2, overlayStrength = 0.85 }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
   // Subtle canvas starfield
@@ -157,7 +168,38 @@ export function StudioBackground() {
   }, [])
 
   return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
+    <div className="absolute inset-0 overflow-hidden pointer-events-none -z-10">
+      {/* Photographic stage backdrop — cropped to cover, never stretched */}
+      {image && (
+        <>
+          <div
+            className="absolute inset-0"
+            style={{
+              backgroundImage: `url(${image})`,
+              backgroundSize: 'cover',
+              backgroundPosition: 'center',
+              backgroundRepeat: 'no-repeat',
+              opacity: imageOpacity,
+              filter: imageBlur ? `blur(${imageBlur}px)` : undefined,
+              transform: imageBlur ? 'scale(1.05)' : undefined,
+            }}
+          />
+          {/* Center-weighted darkening — protects the card/text zone while letting the
+              stage lighting at the edges show through, so the photo reads as atmosphere
+              rather than a wallpaper sitting under the UI. */}
+          <div
+            className="absolute inset-0"
+            style={{
+              background: `
+                radial-gradient(ellipse 65% 55% at 50% 45%, var(--bg-primary) 0%, transparent 70%),
+                linear-gradient(180deg, var(--bg-primary) 0%, transparent 28%, transparent 62%, var(--bg-primary) 100%)
+              `,
+              opacity: overlayStrength,
+            }}
+          />
+        </>
+      )}
+
       {/* Starfield canvas */}
       <canvas ref={canvasRef} className="absolute inset-0" />
 

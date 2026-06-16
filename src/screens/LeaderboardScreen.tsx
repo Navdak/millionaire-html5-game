@@ -40,13 +40,16 @@ export function LeaderboardScreen() {
     <div className="min-h-screen flex flex-col bg-[var(--bg-primary)] max-w-md mx-auto">
       {/* Header */}
       <div className="flex items-center gap-3 px-4 pt-6 pb-4">
-        <button
+        <motion.button
           onClick={() => navigate(-1)}
-          className="w-10 h-10 rounded-xl glass-card flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.92 }}
+          transition={{ type: 'spring', stiffness: 500, damping: 25 }}
+          className="btn-tactile-outline w-10 h-10 rounded-xl glass-card flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
           aria-label="Go back"
         >
           <ArrowLeft size={20} />
-        </button>
+        </motion.button>
         <h1 className="text-xl font-bold text-[var(--text-primary)] flex items-center gap-2" style={{ fontFamily: 'Sora' }}>
           <Trophy size={20} className="text-gold" />
           Leaderboard
@@ -54,19 +57,24 @@ export function LeaderboardScreen() {
       </div>
 
       {/* Tabs */}
-      <div className="flex gap-1 px-4 mb-4">
+      <div className="flex gap-1 px-4 mb-4 glass-card rounded-xl p-1">
         {tabs.map((t) => (
           <button
             key={t.id}
             onClick={() => setTab(t.id)}
             className={[
-              'flex-1 py-2 rounded-xl text-xs font-semibold transition-all',
-              tab === t.id
-                ? 'bg-[var(--highlight)]/20 text-[var(--highlight)] border border-[var(--highlight)]/40'
-                : 'text-[var(--text-muted)] hover:text-[var(--text-secondary)]',
+              'relative flex-1 py-2 rounded-lg text-xs font-semibold transition-colors',
+              tab === t.id ? 'text-[var(--highlight)]' : 'text-[var(--text-muted)] hover:text-[var(--text-secondary)]',
             ].join(' ')}
           >
-            {t.label}
+            {tab === t.id && (
+              <motion.div
+                layoutId="leaderboard-tab-pill"
+                className="absolute inset-0 rounded-lg bg-[var(--highlight)]/20 border border-[var(--highlight)]/40"
+                transition={{ type: 'spring', stiffness: 500, damping: 35 }}
+              />
+            )}
+            <span className="relative">{t.label}</span>
           </button>
         ))}
       </div>
@@ -85,13 +93,17 @@ export function LeaderboardScreen() {
           <div className="flex flex-col gap-2">
             {results.map((r, idx) => {
               const isMe = r.playerName === playerName
-              const medalColor = idx === 0 ? 'text-yellow-400' : idx === 1 ? 'text-slate-300' : 'text-amber-600'
+              const medalBg = idx === 0
+                ? 'linear-gradient(135deg, #fde68a, #d97706)'
+                : idx === 1
+                  ? 'linear-gradient(135deg, #e2e8f0, #94a3b8)'
+                  : 'linear-gradient(135deg, #d6a06a, #92511f)'
               const showTrophy = idx <= 2
               return (
                 <motion.div
                   key={r.id}
                   className={[
-                    'flex items-center gap-3 px-4 py-3 rounded-xl border transition-all',
+                    'flex items-center gap-3 px-4 py-3 rounded-xl border transition-colors',
                     isMe
                       ? 'bg-[var(--highlight)]/10 border-[var(--highlight)]/30'
                       : 'glass-card border-[var(--border-subtle)]',
@@ -100,9 +112,16 @@ export function LeaderboardScreen() {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: idx * 0.04 }}
                 >
-                  <span className="w-7 text-center flex items-center justify-center">
+                  <span className="w-8 h-8 flex-shrink-0 flex items-center justify-center">
                     {showTrophy
-                      ? <Trophy size={16} className={medalColor} />
+                      ? (
+                        <span
+                          className="w-8 h-8 rounded-full flex items-center justify-center text-black shadow-[0_2px_6px_rgba(0,0,0,0.35)]"
+                          style={{ background: medalBg }}
+                        >
+                          <Trophy size={15} strokeWidth={2} />
+                        </span>
+                      )
                       : <span className="text-xs font-bold text-[var(--text-muted)]">#{idx + 1}</span>
                     }
                   </span>

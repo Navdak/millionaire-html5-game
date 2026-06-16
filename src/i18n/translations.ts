@@ -2,7 +2,7 @@ import type { TranslationKeys, Language } from './types'
 
 const en: TranslationKeys = {
   appTitle: 'Millionaire',
-  tagline: '15 questions. 3 levels. $1,000,000 prize.',
+  tagline: '100 questions. 10 levels. $1,000,000 prize.',
   play: 'Play New Game',
   leaderboard: 'Leaderboard',
   community: 'Join our Community',
@@ -50,7 +50,7 @@ const en: TranslationKeys = {
   credits: 'Credits',
   midnightGold: 'Midnight Gold',
   neonArcade: 'Neon Arcade',
-  softPastel: 'Soft Pastel',
+  softPastel: 'Amethyst Dusk',
   simple: 'Simple',
   classic: 'Classic',
   expert: 'Expert',
@@ -100,7 +100,7 @@ const en: TranslationKeys = {
 
 const es: TranslationKeys = {
   appTitle: 'Millonario',
-  tagline: '15 preguntas. 3 niveles. Premio de $1,000,000.',
+  tagline: '100 preguntas. 10 niveles. Premio de $1,000,000.',
   play: 'Nuevo Juego',
   leaderboard: 'Clasificación',
   community: 'Únete a la Comunidad',
@@ -148,7 +148,7 @@ const es: TranslationKeys = {
   credits: 'Créditos',
   midnightGold: 'Medianoche Dorada',
   neonArcade: 'Arcade Neón',
-  softPastel: 'Pastel Suave',
+  softPastel: 'Amatista Suave',
   simple: 'Simple',
   classic: 'Clásico',
   expert: 'Experto',
@@ -198,7 +198,7 @@ const es: TranslationKeys = {
 
 const fr: TranslationKeys = {
   appTitle: 'Millionnaire',
-  tagline: '15 questions. 3 niveaux. Prix de 1 000 000 $.',
+  tagline: '100 questions. 10 niveaux. Prix de 1 000 000 $.',
   play: 'Nouvelle Partie',
   leaderboard: 'Classement',
   community: 'Rejoindre la Communauté',
@@ -246,7 +246,7 @@ const fr: TranslationKeys = {
   credits: 'Crédits',
   midnightGold: 'Or Minuit',
   neonArcade: 'Arcade Néon',
-  softPastel: 'Pastel Doux',
+  softPastel: 'Améthyste Douce',
   simple: 'Simple',
   classic: 'Classique',
   expert: 'Expert',
@@ -296,7 +296,7 @@ const fr: TranslationKeys = {
 
 const pt: TranslationKeys = {
   appTitle: 'Milionário',
-  tagline: '15 perguntas. 3 níveis. Prêmio de $1.000.000.',
+  tagline: '100 perguntas. 10 níveis. Prêmio de $1.000.000.',
   play: 'Novo Jogo',
   leaderboard: 'Classificação',
   community: 'Junte-se à Comunidade',
@@ -344,7 +344,7 @@ const pt: TranslationKeys = {
   credits: 'Créditos',
   midnightGold: 'Ouro da Meia-Noite',
   neonArcade: 'Arcade Neon',
-  softPastel: 'Pastel Suave',
+  softPastel: 'Ametista Suave',
   simple: 'Simples',
   classic: 'Clássico',
   expert: 'Especialista',
@@ -394,7 +394,7 @@ const pt: TranslationKeys = {
 
 const de: TranslationKeys = {
   appTitle: 'Millionär',
-  tagline: '15 Fragen. 3 Level. 1.000.000 $ Preis.',
+  tagline: '100 Fragen. 10 Level. 1.000.000 $ Preis.',
   play: 'Neues Spiel',
   leaderboard: 'Bestenliste',
   community: 'Community beitreten',
@@ -442,7 +442,7 @@ const de: TranslationKeys = {
   credits: 'Credits',
   midnightGold: 'Mitternachtsgold',
   neonArcade: 'Neon-Arcade',
-  softPastel: 'Weiches Pastell',
+  softPastel: 'Weicher Amethyst',
   simple: 'Einfach',
   classic: 'Klassisch',
   expert: 'Experte',
@@ -492,7 +492,7 @@ const de: TranslationKeys = {
 
 const it: TranslationKeys = {
   appTitle: 'Milionario',
-  tagline: '15 domande. 3 livelli. Premio di $1.000.000.',
+  tagline: '100 domande. 10 livelli. Premio di $1.000.000.',
   play: 'Nuovo Gioco',
   leaderboard: 'Classifica',
   community: 'Unisciti alla Comunità',
@@ -540,7 +540,7 @@ const it: TranslationKeys = {
   credits: 'Crediti',
   midnightGold: 'Oro di Mezzanotte',
   neonArcade: 'Arcade Neon',
-  softPastel: 'Pastello Morbido',
+  softPastel: 'Ametista Morbida',
   simple: 'Semplice',
   classic: 'Classico',
   expert: 'Esperto',
@@ -590,7 +590,7 @@ const it: TranslationKeys = {
 
 const nl: TranslationKeys = {
   appTitle: 'Miljonair',
-  tagline: '15 vragen. 3 niveaus. $1.000.000 prijs.',
+  tagline: '100 vragen. 10 niveaus. $1.000.000 prijs.',
   play: 'Nieuw Spel',
   leaderboard: 'Ranglijst',
   community: 'Word Lid van de Gemeenschap',
@@ -638,7 +638,7 @@ const nl: TranslationKeys = {
   credits: 'Credits',
   midnightGold: 'Middernacht Goud',
   neonArcade: 'Neon Arcade',
-  softPastel: 'Zacht Pastel',
+  softPastel: 'Zachte Amethist',
   simple: 'Eenvoudig',
   classic: 'Klassiek',
   expert: 'Expert',
@@ -688,7 +688,7 @@ const nl: TranslationKeys = {
 
 const ru: TranslationKeys = {
   appTitle: 'Миллионер',
-  tagline: '15 вопросов. 3 уровня. Приз $1 000 000.',
+  tagline: '100 вопросов. 10 уровней. Приз $1 000 000.',
   play: 'Новая Игра',
   leaderboard: 'Таблица Лидеров',
   community: 'Вступить в Сообщество',
@@ -736,7 +736,7 @@ const ru: TranslationKeys = {
   credits: 'Разработчики',
   midnightGold: 'Полночное Золото',
   neonArcade: 'Неоновый Аркад',
-  softPastel: 'Мягкий Пастель',
+  softPastel: 'Мягкий Аметист',
   simple: 'Простой',
   classic: 'Классический',
   expert: 'Эксперт',
@@ -786,7 +786,7 @@ const ru: TranslationKeys = {
 
 const tr: TranslationKeys = {
   appTitle: 'Milyoner',
-  tagline: '15 soru. 3 seviye. $1.000.000 ödül.',
+  tagline: '100 soru. 10 seviye. $1.000.000 ödül.',
   play: 'Yeni Oyun',
   leaderboard: 'Liderlik Tablosu',
   community: 'Topluluğa Katıl',
@@ -834,7 +834,7 @@ const tr: TranslationKeys = {
   credits: 'Katkıda Bulunanlar',
   midnightGold: 'Gece Yarısı Altını',
   neonArcade: 'Neon Arcade',
-  softPastel: 'Yumuşak Pastel',
+  softPastel: 'Yumuşak Ametist',
   simple: 'Basit',
   classic: 'Klasik',
   expert: 'Uzman',
@@ -884,7 +884,7 @@ const tr: TranslationKeys = {
 
 const pl: TranslationKeys = {
   appTitle: 'Milioner',
-  tagline: '15 pytań. 3 poziomy. Nagroda $1 000 000.',
+  tagline: '100 pytań. 10 poziomów. Nagroda $1 000 000.',
   play: 'Nowa Gra',
   leaderboard: 'Ranking',
   community: 'Dołącz do Społeczności',
@@ -932,7 +932,7 @@ const pl: TranslationKeys = {
   credits: 'Twórcy',
   midnightGold: 'Złoto Północy',
   neonArcade: 'Neonowe Arcade',
-  softPastel: 'Miękki Pastel',
+  softPastel: 'Miękki Ametyst',
   simple: 'Prosty',
   classic: 'Klasyczny',
   expert: 'Ekspert',
@@ -982,7 +982,7 @@ const pl: TranslationKeys = {
 
 const ar: TranslationKeys = {
   appTitle: 'المليونير',
-  tagline: '١٥ سؤالاً. ٣ مستويات. جائزة مليون دولار.',
+  tagline: '١٠٠ سؤال. ١٠ مستويات. جائزة مليون دولار.',
   play: 'لعبة جديدة',
   leaderboard: 'لوحة المتصدرين',
   community: 'انضم إلى مجتمعنا',
@@ -1030,7 +1030,7 @@ const ar: TranslationKeys = {
   credits: 'المطورون',
   midnightGold: 'ذهب منتصف الليل',
   neonArcade: 'أركيد النيون',
-  softPastel: 'باستيل ناعم',
+  softPastel: 'جمشت ناعم',
   simple: 'بسيط',
   classic: 'كلاسيكي',
   expert: 'خبير',
@@ -1080,7 +1080,7 @@ const ar: TranslationKeys = {
 
 const hi: TranslationKeys = {
   appTitle: 'करोड़पति',
-  tagline: '15 प्रश्न. 3 स्तर. $10,00,000 पुरस्कार.',
+  tagline: '100 प्रश्न. 10 स्तर. $10,00,000 पुरस्कार.',
   play: 'नया खेल',
   leaderboard: 'लीडरबोर्ड',
   community: 'समुदाय से जुड़ें',
@@ -1128,7 +1128,7 @@ const hi: TranslationKeys = {
   credits: 'क्रेडिट',
   midnightGold: 'मिडनाइट गोल्ड',
   neonArcade: 'नियोन आर्केड',
-  softPastel: 'सॉफ्ट पेस्टल',
+  softPastel: 'सॉफ्ट एमेथिस्ट',
   simple: 'सरल',
   classic: 'क्लासिक',
   expert: 'विशेषज्ञ',
@@ -1178,7 +1178,7 @@ const hi: TranslationKeys = {
 
 const zh: TranslationKeys = {
   appTitle: '百万富翁',
-  tagline: '15道题。3个级别。100万美元奖金。',
+  tagline: '100道题。10个级别。100万美元奖金。',
   play: '新游戏',
   leaderboard: '排行榜',
   community: '加入我们的社区',
@@ -1226,7 +1226,7 @@ const zh: TranslationKeys = {
   credits: '制作人员',
   midnightGold: '午夜金',
   neonArcade: '霓虹街机',
-  softPastel: '柔和粉彩',
+  softPastel: '柔和紫晶',
   simple: '简单',
   classic: '经典',
   expert: '专家',
@@ -1276,7 +1276,7 @@ const zh: TranslationKeys = {
 
 const ja: TranslationKeys = {
   appTitle: 'ミリオネア',
-  tagline: '15問。3レベル。100万ドルの賞金。',
+  tagline: '100問。10レベル。100万ドルの賞金。',
   play: '新しいゲーム',
   leaderboard: 'ランキング',
   community: 'コミュニティに参加',
@@ -1324,7 +1324,7 @@ const ja: TranslationKeys = {
   credits: 'クレジット',
   midnightGold: 'ミッドナイトゴールド',
   neonArcade: 'ネオンアーケード',
-  softPastel: 'ソフトパステル',
+  softPastel: 'ソフトアメジスト',
   simple: '簡単',
   classic: 'クラシック',
   expert: 'エキスパート',
@@ -1374,7 +1374,7 @@ const ja: TranslationKeys = {
 
 const ko: TranslationKeys = {
   appTitle: '백만장자',
-  tagline: '15문제. 3단계. $1,000,000 상금.',
+  tagline: '100문제. 10단계. $1,000,000 상금.',
   play: '새 게임',
   leaderboard: '리더보드',
   community: '커뮤니티 참여',
@@ -1422,7 +1422,7 @@ const ko: TranslationKeys = {
   credits: '크레딧',
   midnightGold: '미드나잇 골드',
   neonArcade: '네온 아케이드',
-  softPastel: '소프트 파스텔',
+  softPastel: '소프트 자수정',
   simple: '쉬움',
   classic: '클래식',
   expert: '전문가',
@@ -1472,7 +1472,7 @@ const ko: TranslationKeys = {
 
 const id: TranslationKeys = {
   appTitle: 'Milyuner',
-  tagline: '15 pertanyaan. 3 level. Hadiah $1.000.000.',
+  tagline: '100 pertanyaan. 10 level. Hadiah $1.000.000.',
   play: 'Permainan Baru',
   leaderboard: 'Papan Skor',
   community: 'Bergabung dengan Komunitas',
@@ -1520,7 +1520,7 @@ const id: TranslationKeys = {
   credits: 'Kredit',
   midnightGold: 'Emas Tengah Malam',
   neonArcade: 'Arkade Neon',
-  softPastel: 'Pastel Lembut',
+  softPastel: 'Ametis Lembut',
   simple: 'Sederhana',
   classic: 'Klasik',
   expert: 'Ahli',
@@ -1570,7 +1570,7 @@ const id: TranslationKeys = {
 
 const sw: TranslationKeys = {
   appTitle: 'Milionea',
-  tagline: 'Maswali 15. Viwango 3. Tuzo ya $1,000,000.',
+  tagline: 'Maswali 100. Viwango 10. Tuzo ya $1,000,000.',
   play: 'Mchezo Mpya',
   leaderboard: 'Orodha ya Wabora',
   community: 'Jiunge na Jamii yetu',
@@ -1618,7 +1618,7 @@ const sw: TranslationKeys = {
   credits: 'Washirika',
   midnightGold: 'Dhahabu ya Usiku',
   neonArcade: 'Neon Arcade',
-  softPastel: 'Pastel Laini',
+  softPastel: 'Amethisto Laini',
   simple: 'Rahisi',
   classic: 'Kawaida',
   expert: 'Mtaalamu',
@@ -1668,7 +1668,7 @@ const sw: TranslationKeys = {
 
 const yo: TranslationKeys = {
   appTitle: 'Ọlọ́gbọ́n-Owó',
-  tagline: 'Ìbéèrè 15. Ìpele 3. Ẹ̀bùn $1,000,000.',
+  tagline: 'Ìbéèrè 100. Ìpele 10. Ẹ̀bùn $1,000,000.',
   play: 'Eré Tuntun',
   leaderboard: 'Àkójọ Aṣáájú',
   community: 'Darapọ mọ Àwùjọ wa',
@@ -1716,7 +1716,7 @@ const yo: TranslationKeys = {
   credits: 'Àwọn Tó Ṣe',
   midnightGold: 'Góòlù Ọ̀sán Alẹ́',
   neonArcade: 'Neon Arcade',
-  softPastel: 'Pastel Rọ̀',
+  softPastel: 'Amẹtisiti Rọ̀',
   simple: 'Rọrùn',
   classic: 'Àṣà',
   expert: 'Akọ́ṣẹ́mọṣẹ́',
@@ -1766,7 +1766,7 @@ const yo: TranslationKeys = {
 
 const ha: TranslationKeys = {
   appTitle: 'Milionea',
-  tagline: 'Tambayoyi 15. Mataki 3. Kyauta ta $1,000,000.',
+  tagline: 'Tambayoyi 100. Mataki 10. Kyauta ta $1,000,000.',
   play: 'Sabuwar Wasa',
   leaderboard: 'Jerin Masu Nasara',
   community: 'Shiga Al\'ummarmu',
@@ -1814,7 +1814,7 @@ const ha: TranslationKeys = {
   credits: 'Masu Kirkira',
   midnightGold: 'Zinari Na Tsakar Dare',
   neonArcade: 'Neon Arcade',
-  softPastel: 'Laushi Pastel',
+  softPastel: 'Laushi Ametisi',
   simple: 'Sauƙi',
   classic: 'Gargajiya',
   expert: 'Ƙwararren',
@@ -1864,7 +1864,7 @@ const ha: TranslationKeys = {
 
 const ig: TranslationKeys = {
   appTitle: 'Ọgaranya',
-  tagline: 'Ajụjụ 15. Ọkwa 3. Ihe nrite $1,000,000.',
+  tagline: 'Ajụjụ 100. Ọkwa 10. Ihe nrite $1,000,000.',
   play: 'Egwuregwu Ọhụrụ',
   leaderboard: 'Ndepụta Ndị Mmeri',
   community: 'Sonye n\'Obodo anyị',
@@ -1912,7 +1912,7 @@ const ig: TranslationKeys = {
   credits: 'Ndị Okike',
   midnightGold: 'Ọla ọcha nke abalị',
   neonArcade: 'Neon Arcade',
-  softPastel: 'Pastel dị nro',
+  softPastel: 'Ametisiti dị nro',
   simple: 'Dị mfe',
   classic: 'Ọchie',
   expert: 'Ọkachamara',

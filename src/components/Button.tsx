@@ -16,33 +16,28 @@ const sizeClasses: Record<string, string> = {
 
 const variantBase: Record<string, string> = {
   gold: [
-    'relative overflow-hidden btn-shimmer',
+    'relative overflow-hidden btn-shimmer btn-tactile-gold',
     'bg-gradient-to-r from-[var(--gold-start)] via-[var(--gold-mid)] to-[var(--gold-end)]',
     'text-black font-bold tracking-wide',
-    'shadow-[0_4px_20px_var(--glow),0_2px_8px_rgba(0,0,0,0.35)]',
-    'hover:shadow-[0_6px_32px_var(--glow),0_4px_12px_rgba(0,0,0,0.4)]',
     'hover:brightness-110',
     'border border-[var(--gold-start)]/30',
   ].join(' '),
 
   accent: [
-    'relative overflow-hidden btn-shimmer',
+    'relative overflow-hidden btn-shimmer btn-tactile-accent',
     'bg-gradient-to-r from-[var(--accent-start)] via-[var(--accent-mid)] to-[var(--accent-end)]',
     'text-white font-bold tracking-wide',
-    'shadow-[0_4px_20px_var(--accent-glow),0_2px_8px_rgba(0,0,0,0.35)]',
-    'hover:shadow-[0_6px_32px_var(--accent-glow),0_4px_12px_rgba(0,0,0,0.4)]',
     'hover:brightness-110',
     'border border-[var(--accent-start)]/30',
   ].join(' '),
 
   outline: [
-    'relative overflow-hidden',
+    'relative overflow-hidden btn-tactile-outline',
     'bg-[var(--bg-card)] backdrop-blur-md',
     'border border-[var(--border-subtle)]',
     'text-[var(--text-primary)]',
     'hover:bg-[var(--bg-card-hover)]',
     'hover:border-[var(--highlight)]/60',
-    'hover:shadow-[0_0_0_1px_var(--highlight),0_4px_20px_rgba(0,0,0,0.25)]',
     'hover:text-[var(--highlight)]',
   ].join(' '),
 
@@ -53,14 +48,13 @@ const variantBase: Record<string, string> = {
   ].join(' '),
 
   danger: [
-    'relative overflow-hidden',
+    'relative overflow-hidden btn-tactile-danger',
     'bg-gradient-to-r from-red-700/20 to-red-500/20',
     'border border-red-500/40',
     'text-red-400 font-semibold',
     'hover:from-red-700/35 hover:to-red-500/35',
     'hover:border-red-400/70',
     'hover:text-red-300',
-    'hover:shadow-[0_0_20px_rgba(239,68,68,0.25)]',
   ].join(' '),
 }
 
@@ -75,9 +69,9 @@ export function Button({
 }: Props) {
   return (
     <motion.button
-      whileHover={disabled ? {} : { scale: 1.025 }}
-      whileTap={disabled ? {} : { scale: 0.95, y: 1 }}
-      transition={{ type: 'spring', stiffness: 520, damping: 26 }}
+      whileHover={disabled ? {} : { scale: 1.02, y: -1 }}
+      whileTap={disabled ? {} : { scale: 0.97, y: 3 }}
+      transition={{ type: 'spring', stiffness: 600, damping: 30 }}
       className={[
         'inline-flex items-center justify-center gap-2 font-medium',
         'transition-all duration-200 cursor-pointer select-none',

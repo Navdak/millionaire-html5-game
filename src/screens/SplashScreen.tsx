@@ -1,12 +1,14 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { motion } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 import { Logo } from '../components/Logo'
+import { StudioBackground } from '../components/StudioBackground'
 import { useProfileStore } from '../game/profileStore'
 
 export function SplashScreen() {
   const navigate = useNavigate()
   const isProfileSet = useProfileStore((s) => s.isProfileSet)
+  const [showFlash, setShowFlash] = useState(true)
 
   useEffect(() => {
     const t = setTimeout(() => {
@@ -16,14 +18,28 @@ export function SplashScreen() {
   }, [isProfileSet, navigate])
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-[var(--bg-primary)]">
-      {/* Radial glow */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-        <div className="w-96 h-96 rounded-full bg-[var(--gold-start)]/10 blur-3xl" />
-      </div>
+    <div className="min-h-screen flex flex-col items-center justify-center bg-[var(--bg-primary)] relative z-0 overflow-hidden">
+      <StudioBackground />
+
+      {/* Curtain-up spotlight flash — the very first thing the player sees */}
+      <AnimatePresence>
+        {showFlash && (
+          <motion.div
+            className="absolute inset-0 pointer-events-none z-10"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: [0, 0.55, 0] }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 1, times: [0, 0.2, 1] }}
+            onAnimationComplete={() => setShowFlash(false)}
+            style={{
+              background: 'radial-gradient(ellipse at center, color-mix(in srgb, var(--gold-start) 40%, transparent) 0%, transparent 70%)',
+            }}
+          />
+        )}
+      </AnimatePresence>
 
       <motion.div
-        className="relative flex flex-col items-center gap-4"
+        className="relative z-10 flex flex-col items-center gap-4"
         initial={{ opacity: 0, scale: 0.7 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
@@ -33,15 +49,15 @@ export function SplashScreen() {
           animate={{ rotate: [0, 5, -5, 0] }}
           transition={{ delay: 0.5, duration: 0.6 }}
         >
-          <Logo size={64} animated />
+          <Logo size={76} animated />
         </motion.div>
 
         <motion.h1
-          className="text-4xl font-extrabold tracking-tight text-gold"
+          className="text-5xl font-extrabold tracking-tight text-gold"
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3, duration: 0.5 }}
-          style={{ fontFamily: 'Sora, sans-serif' }}
+          style={{ fontFamily: 'Sora, sans-serif', textShadow: '0 0 40px var(--glow)' }}
         >
           Millionaire
         </motion.h1>

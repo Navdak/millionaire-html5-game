@@ -1,69 +1,71 @@
-@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800;900&family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap');
 @import "tailwindcss";
 
 /* ─── Theme tokens (Midnight Gold default) ─── */
 :root {
-  --bg-primary: #0d0b1f;
-  --bg-secondary: #1a1640;
-  --bg-card: rgba(255, 255, 255, 0.05);
-  --bg-card-hover: rgba(255, 255, 255, 0.09);
+  --bg-primary: #08061a;
+  --bg-secondary: #12102e;
+  --bg-card: rgba(255, 255, 255, 0.08);
+  --bg-card-hover: rgba(255, 255, 255, 0.13);
   --border-subtle: rgba(255, 255, 255, 0.1);
-  --gold-start: #f5c842;
-  --gold-mid: #e8a020;
-  --gold-end: #c97c10;
-  --text-primary: #f0f0f8;
-  --text-secondary: #a0a0c0;
-  --text-muted: #606080;
-  --correct: #22c55e;
-  --wrong: #ef4444;
-  --highlight: #f5c842;
-  --glow: rgba(245, 200, 66, 0.35);
-  --accent-start: #6366f1;
-  --accent-mid: #4f46e5;
-  --accent-end: #4338ca;
-  --accent-glow: rgba(99, 102, 241, 0.4);
+  --gold-start: #fde68a;
+  --gold-mid: #fbbf24;
+  --gold-end: #f59e0b;
+  --text-primary: #f1f0fb;
+  --text-secondary: #b8b6d4;
+  --text-muted: #7a789c;
+  --correct: #34d399;
+  --wrong: #f87171;
+  --highlight: #fbbf24;
+  --glow: rgba(251, 191, 36, 0.35);
+  --accent-start: #818cf8;
+  --accent-mid: #6366f1;
+  --accent-end: #5046e4;
+  --accent-glow: rgba(99, 102, 241, 0.3);
 }
 
 [data-theme="neon-arcade"] {
-  --bg-primary: #050510;
-  --bg-secondary: #0a0a20;
-  --bg-card: rgba(0, 255, 200, 0.04);
-  --bg-card-hover: rgba(0, 255, 200, 0.08);
+  --bg-primary: #030312;
+  --bg-secondary: #080820;
+  --bg-card: rgba(0, 255, 200, 0.06);
+  --bg-card-hover: rgba(0, 255, 200, 0.11);
   --border-subtle: rgba(0, 255, 200, 0.15);
-  --gold-start: #00ffe0;
-  --gold-mid: #00ccb4;
-  --gold-end: #008888;
-  --text-primary: #e0fff8;
-  --text-secondary: #80c8b8;
-  --text-muted: #406060;
-  --highlight: #00ffe0;
-  --glow: rgba(0, 255, 200, 0.35);
-  --accent-start: #818cf8;
-  --accent-mid: #6366f1;
-  --accent-end: #4f46e5;
-  --accent-glow: rgba(99, 102, 241, 0.4);
+  --gold-start: #5dfcd4;
+  --gold-mid: #14e8b4;
+  --gold-end: #00b894;
+  --text-primary: #e4fff8;
+  --text-secondary: #90d4c4;
+  --text-muted: #5c8a80;
+  --correct: #34d399;
+  --wrong: #f87171;
+  --highlight: #14e8b4;
+  --glow: rgba(20, 232, 180, 0.35);
+  --accent-start: #f472b6;
+  --accent-mid: #ec4899;
+  --accent-end: #db2777;
+  --accent-glow: rgba(236, 72, 153, 0.25);
 }
 
 [data-theme="soft-pastel"] {
-  --bg-primary: #1e1b2e;
-  --bg-secondary: #2d2446;
-  --bg-card: rgba(200, 180, 255, 0.06);
-  --bg-card-hover: rgba(200, 180, 255, 0.1);
+  --bg-primary: #18152a;
+  --bg-secondary: #241f3a;
+  --bg-card: rgba(200, 180, 255, 0.08);
+  --bg-card-hover: rgba(200, 180, 255, 0.13);
   --border-subtle: rgba(200, 180, 255, 0.15);
-  --gold-start: #c084fc;
-  --gold-mid: #a855f7;
-  --gold-end: #7c3aed;
-  --text-primary: #f0ecff;
-  --text-secondary: #c4b5fd;
-  --text-muted: #7c6aad;
+  --gold-start: #d8b4fe;
+  --gold-mid: #c084fc;
+  --gold-end: #a855f7;
+  --text-primary: #f2eeff;
+  --text-secondary: #cdc1f0;
+  --text-muted: #9a8cc9;
   --correct: #34d399;
   --wrong: #f87171;
   --highlight: #c084fc;
   --glow: rgba(192, 132, 252, 0.35);
-  --accent-start: #8b7cf6;
-  --accent-mid: #6d5ef0;
-  --accent-end: #5b4fd1;
-  --accent-glow: rgba(139, 124, 246, 0.4);
+  --accent-start: #6ee7b7;
+  --accent-mid: #34d399;
+  --accent-end: #10b981;
+  --accent-glow: rgba(52, 211, 153, 0.25);
 }
 
 * {
@@ -77,7 +79,7 @@ html, body, #root {
 }
 
 body {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Inter', sans-serif;
   background-color: var(--bg-primary);
   color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
@@ -94,9 +96,9 @@ body::before {
   position: fixed;
   inset: 0;
   background:
-    radial-gradient(ellipse 80% 50% at 20% -10%, rgba(99,102,241,0.16) 0%, transparent 60%),
-    radial-gradient(ellipse 70% 50% at 100% 10%, rgba(67,56,202,0.12) 0%, transparent 55%),
-    radial-gradient(ellipse 60% 40% at 80% 100%, rgba(245,200,66,0.06) 0%, transparent 50%);
+    radial-gradient(ellipse 80% 50% at 20% -10%, color-mix(in srgb, var(--accent-start) 16%, transparent) 0%, transparent 60%),
+    radial-gradient(ellipse 70% 50% at 100% 10%, color-mix(in srgb, var(--accent-end) 12%, transparent) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 40% at 80% 100%, color-mix(in srgb, var(--gold-start) 6%, transparent) 0%, transparent 50%);
   pointer-events: none;
   z-index: 0;
 }
@@ -122,9 +124,14 @@ body::before {
   -webkit-backdrop-filter: blur(12px);
 }
 
+/* Focus glow for form fields — a quiet echo of the theme highlight on focus */
+.input-focus-glow:focus {
+  box-shadow: 0 0 0 3px var(--glow);
+}
+
 /* Glow button utility */
 .glow {
-  box-shadow: 0 0 20px var(--glow), 0 0 40px rgba(245,200,66,0.1);
+  box-shadow: 0 0 20px var(--glow), 0 0 40px color-mix(in srgb, var(--gold-start) 10%, transparent);
 }
 
 /* Accent gradient text utility */
@@ -173,6 +180,133 @@ input[type='range'].accent-slider::-moz-range-track {
   height: 6px;
   border-radius: 999px;
   background: transparent;
+}
+
+/* ─── Tactile 3D button system ───
+   Physical depth via layered shadows: a top inner highlight (the "light hitting
+   the bevel"), a bottom inner shadow (the rim), a solid "shelf" that gives the
+   illusion of thickness, and an ambient drop shadow for elevation. The press
+   state collapses the shelf and softens the highlight, as if the button sank
+   into its base. Framer Motion drives the actual translateY/scale on tap; these
+   classes only own the shadow language so the two never fight over `transform`. */
+.btn-tactile-gold {
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.65),
+    inset 0 -4px 6px rgba(120, 70, 10, 0.4),
+    0 4px 0 var(--gold-end),
+    0 4px 14px rgba(0, 0, 0, 0.4),
+    0 0 24px var(--glow);
+  transition: box-shadow 0.12s ease;
+}
+.btn-tactile-gold:active {
+  box-shadow:
+    inset 0 2px 5px rgba(120, 70, 10, 0.55),
+    0 1px 0 var(--gold-end),
+    0 2px 6px rgba(0, 0, 0, 0.35);
+}
+.btn-tactile-gold:disabled {
+  box-shadow: none;
+}
+
+.btn-tactile-accent {
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.35),
+    inset 0 -4px 6px rgba(30, 20, 80, 0.45),
+    0 4px 0 var(--accent-end),
+    0 4px 14px rgba(0, 0, 0, 0.4),
+    0 0 24px var(--accent-glow);
+  transition: box-shadow 0.12s ease;
+}
+.btn-tactile-accent:active {
+  box-shadow:
+    inset 0 2px 5px rgba(30, 20, 80, 0.6),
+    0 1px 0 var(--accent-end),
+    0 2px 6px rgba(0, 0, 0, 0.35);
+}
+.btn-tactile-accent:disabled {
+  box-shadow: none;
+}
+
+.btn-tactile-outline {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -3px 5px rgba(0, 0, 0, 0.25),
+    0 2px 8px rgba(0, 0, 0, 0.25);
+  transition: box-shadow 0.12s ease;
+}
+.btn-tactile-outline:active {
+  box-shadow:
+    inset 0 3px 7px rgba(0, 0, 0, 0.4),
+    0 1px 2px rgba(0, 0, 0, 0.2);
+}
+.btn-tactile-outline:disabled {
+  box-shadow: none;
+}
+
+.btn-tactile-danger {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -3px 6px rgba(120, 10, 10, 0.4),
+    0 3px 0 rgba(185, 28, 28, 0.6),
+    0 4px 12px rgba(239, 68, 68, 0.18);
+  transition: box-shadow 0.12s ease;
+}
+.btn-tactile-danger:active {
+  box-shadow:
+    inset 0 2px 5px rgba(120, 10, 10, 0.5),
+    0 1px 0 rgba(185, 28, 28, 0.6);
+}
+.btn-tactile-danger:disabled {
+  box-shadow: none;
+}
+
+/* ─── Answer tile ───
+   A distinct "stage" surface for gameplay answer options — deep indigo glass
+   with a glossy top edge, separate from the neutral glass-card used for
+   informational surfaces (stats, settings rows, modals). */
+.answer-tile {
+  background: linear-gradient(135deg, rgba(67, 56, 202, 0.42), rgba(18, 16, 42, 0.6));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(165, 180, 252, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -16px 24px -16px rgba(0, 0, 0, 0.45),
+    0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* ─── Stage card ───
+   The hero surface for the live question: more elevation than glass-card,
+   with a thin gold hairline catching the top edge like a spotlight grazing
+   the panel on a TV game-show set. */
+.stage-card {
+  background-color: color-mix(in srgb, var(--bg-primary) 80%, black);
+  background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--gold-start) 22%, transparent),
+    inset 0 0 40px color-mix(in srgb, var(--accent-start) 6%, transparent),
+    0 20px 44px -12px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(0, 0, 0, 0.2);
+}
+
+/* ─── Prize marquee ───
+   The jackpot-style plaque for the current prize amount — the reward the
+   player is chasing, set apart from every other surface on the screen. */
+.prize-marquee {
+  position: relative;
+  padding: 0.35rem 1.75rem 0.45rem;
+  border-radius: 1rem;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--gold-start) 12%, transparent), rgba(0, 0, 0, 0.35));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid color-mix(in srgb, var(--gold-start) 32%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 0 32px var(--glow),
+    0 8px 24px rgba(0, 0, 0, 0.45);
 }
 
 /* Button shimmer sweep */

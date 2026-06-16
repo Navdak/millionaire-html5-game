@@ -35,7 +35,7 @@ export function QuestionReveal({ question, category, questionId, children, class
               transition={{ duration: 0.7, times: [0, 0.15, 1] }}
               onAnimationComplete={() => setShowFlash(false)}
               style={{
-                background: 'radial-gradient(ellipse at center, rgba(245,200,66,0.3) 0%, transparent 70%)',
+                background: 'radial-gradient(ellipse at center, color-mix(in srgb, var(--gold-start) 30%, transparent) 0%, transparent 70%)',
               }}
             />
           )}
@@ -53,9 +53,9 @@ export function QuestionReveal({ question, category, questionId, children, class
           </span>
         </motion.div>
 
-        {/* Question card */}
+        {/* Question card — the hero of the screen */}
         <motion.div
-          className="mx-4 mt-3 mb-4 glass-card rounded-2xl p-5 min-h-[120px] flex items-center border border-[var(--accent-start)]/20 relative overflow-hidden"
+          className="mx-4 mt-4 mb-3 stage-card rounded-2xl p-4 min-h-[90px] flex items-start relative overflow-hidden"
           initial={{ opacity: 0, scale: 0.95, y: 16 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
@@ -67,12 +67,12 @@ export function QuestionReveal({ question, category, questionId, children, class
             animate={{ x: '200%' }}
             transition={{ duration: 1.2, delay: 0.15, ease: 'easeInOut' }}
             style={{
-              background: 'linear-gradient(90deg, transparent 0%, rgba(245,200,66,0.06) 40%, rgba(245,200,66,0.1) 50%, rgba(245,200,66,0.06) 60%, transparent 100%)',
+              background: 'linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--gold-start) 6%, transparent) 40%, color-mix(in srgb, var(--gold-start) 10%, transparent) 50%, color-mix(in srgb, var(--gold-start) 6%, transparent) 60%, transparent 100%)',
             }}
           />
 
           <motion.p
-            className="text-[var(--text-primary)] text-lg font-semibold leading-snug relative z-10"
+            className="text-[var(--text-primary)] text-xl font-semibold leading-relaxed relative z-10 w-full break-words"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.1, duration: 0.2 }}
@@ -91,7 +91,7 @@ export function QuestionReveal({ question, category, questionId, children, class
           initial="hidden"
           animate={typingDone ? 'visible' : 'hidden'}
           variants={{
-            visible: { transition: { staggerChildren: 0.09, delayChildren: 0.15 } },
+            visible: { transition: { staggerChildren: 0.09, delayChildren: 0.3 } },
             hidden: {},
           }}
         >

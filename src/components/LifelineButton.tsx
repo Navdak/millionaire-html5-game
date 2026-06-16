@@ -11,10 +11,10 @@ interface Props {
 }
 
 const ICONS: Record<LifelineId, React.ReactNode> = {
-  'fifty-fifty': <Divide size={20} />,
-  'ask-ai': <Bot size={20} />,
-  'audience-poll': <BarChart2 size={20} />,
-  'switch-question': <RefreshCw size={20} />,
+  'fifty-fifty': <Divide size={16} />,
+  'ask-ai': <Bot size={16} />,
+  'audience-poll': <BarChart2 size={16} />,
+  'switch-question': <RefreshCw size={16} />,
 }
 
 export function LifelineButton({ id, used, onClick, disabled }: Props) {
@@ -30,14 +30,15 @@ export function LifelineButton({ id, used, onClick, disabled }: Props) {
 
   return (
     <motion.button
-      whileHover={isDisabled ? {} : { scale: 1.1, y: -2 }}
-      whileTap={isDisabled ? {} : { scale: 0.9, y: 1 }}
+      whileHover={isDisabled ? {} : { scale: 1.08, y: -2 }}
+      whileTap={isDisabled ? {} : { scale: 0.92, y: 1 }}
       transition={{ type: 'spring', stiffness: 520, damping: 24 }}
       onClick={isDisabled ? undefined : onClick}
+      disabled={isDisabled}
       aria-label={`Lifeline: ${label}${used ? ' (used)' : ''}`}
       aria-disabled={isDisabled}
       className={[
-        'flex flex-col items-center justify-center gap-1 w-16 h-16 rounded-2xl border transition-all duration-200 text-xs font-medium',
+        'btn-tactile-outline flex flex-col items-center justify-center gap-0.5 w-14 h-14 rounded-xl border transition-colors duration-200 text-[10px] font-medium',
         isDisabled
           ? 'opacity-25 cursor-not-allowed border-[var(--border-subtle)] text-[var(--text-muted)]'
           : 'glass-card border-[var(--border-subtle)] text-[var(--text-primary)] hover:border-[var(--highlight)]/80 hover:shadow-[0_0_18px_var(--glow)] hover:text-[var(--highlight)] cursor-pointer',
