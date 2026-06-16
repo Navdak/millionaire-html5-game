@@ -1,0 +1,844 @@
+[
+  {
+    "id": "q1", "category": "General Knowledge", "difficulty": "easy",
+    "question": "What is the fastest land animal on Earth?",
+    "options": ["Lion", "Leopard", "Cheetah", "Greyhound"],
+    "correctIndex": 2,
+    "funFact": "Cheetahs can sprint at up to 120 km/h (75 mph), but can only sustain this speed for about 30 seconds before needing to rest."
+  },
+  {
+    "id": "q2", "category": "General Knowledge", "difficulty": "easy",
+    "question": "How many days are in a leap year?",
+    "options": ["364", "365", "366", "367"],
+    "correctIndex": 2,
+    "funFact": "A leap year occurs every 4 years (with some exceptions) to keep our calendar in sync with Earth's 365.25-day orbit around the Sun."
+  },
+  {
+    "id": "q3", "category": "General Knowledge", "difficulty": "easy",
+    "question": "What is the hardest natural substance on Earth?",
+    "options": ["Quartz", "Titanium", "Granite", "Diamond"],
+    "correctIndex": 3,
+    "funFact": "Diamond scores 10 on the Mohs hardness scale — the maximum. It is composed of carbon atoms arranged in a crystal structure called diamond cubic."
+  },
+  {
+    "id": "q4", "category": "General Knowledge", "difficulty": "easy",
+    "question": "What is the tallest mountain in the world?",
+    "options": ["K2", "Mont Blanc", "Mount Everest", "Kilimanjaro"],
+    "correctIndex": 2,
+    "funFact": "Mount Everest stands at 8,848.86 m (29,031.7 ft) above sea level. It grows about 4 mm taller every year due to tectonic activity."
+  },
+  {
+    "id": "q5", "category": "General Knowledge", "difficulty": "easy",
+    "question": "How many sides does a hexagon have?",
+    "options": ["5", "6", "7", "8"],
+    "correctIndex": 1,
+    "funFact": "Hexagons are nature's most efficient shape — honeycombs use them to store the most honey while using the least wax."
+  },
+  {
+    "id": "q6", "category": "Science", "difficulty": "easy",
+    "question": "What is the chemical symbol for water?",
+    "options": ["CO₂", "NaCl", "H₂O", "O₂"],
+    "correctIndex": 2,
+    "funFact": "Water is the only natural substance that exists in all three physical states (solid, liquid, gas) within Earth's normal temperature range."
+  },
+  {
+    "id": "q7", "category": "Science", "difficulty": "easy",
+    "question": "Which planet is known as the Red Planet?",
+    "options": ["Venus", "Jupiter", "Saturn", "Mars"],
+    "correctIndex": 3,
+    "funFact": "Mars appears red because its surface is rich in iron oxide (rust). Its thin atmosphere makes it inhospitable — a day there is just 24 hours and 37 minutes long."
+  },
+  {
+    "id": "q8", "category": "Science", "difficulty": "easy",
+    "question": "How many bones are in the adult human body?",
+    "options": ["156", "206", "256", "305"],
+    "correctIndex": 1,
+    "funFact": "Babies are born with about 300 bones, but many fuse together by adulthood, leaving 206. The smallest bone — the stapes — is inside your ear."
+  },
+  {
+    "id": "q9", "category": "Science", "difficulty": "easy",
+    "question": "What gas do plants primarily absorb during photosynthesis?",
+    "options": ["Oxygen", "Nitrogen", "Hydrogen", "Carbon dioxide"],
+    "correctIndex": 3,
+    "funFact": "Plants convert CO₂ and water into glucose using sunlight — a process that produces the oxygen we breathe. A single large tree can absorb ~22 kg of CO₂ per year."
+  },
+  {
+    "id": "q10", "category": "Science", "difficulty": "easy",
+    "question": "What is the center of an atom called?",
+    "options": ["Electron", "Proton", "Nucleus", "Neutron"],
+    "correctIndex": 2,
+    "funFact": "The nucleus contains protons and neutrons and makes up more than 99.9% of an atom's mass, yet it occupies only a tiny fraction of the atom's volume."
+  },
+  {
+    "id": "q11", "category": "History", "difficulty": "easy",
+    "question": "In which year did World War II end?",
+    "options": ["1943", "1944", "1945", "1947"],
+    "correctIndex": 2,
+    "funFact": "WWII ended on September 2, 1945, when Japan formally surrendered aboard the USS Missouri. It was the deadliest conflict in human history, with an estimated 70–85 million casualties."
+  },
+  {
+    "id": "q12", "category": "History", "difficulty": "easy",
+    "question": "Who was the first President of the United States?",
+    "options": ["Thomas Jefferson", "John Adams", "Benjamin Franklin", "George Washington"],
+    "correctIndex": 3,
+    "funFact": "George Washington served two terms (1789–1797) and set the precedent of a peaceful transfer of power — something unprecedented in the world at the time."
+  },
+  {
+    "id": "q13", "category": "History", "difficulty": "easy",
+    "question": "In which country were the Pyramids of Giza built?",
+    "options": ["Iraq", "Sudan", "Egypt", "Iran"],
+    "correctIndex": 2,
+    "funFact": "Built around 2560 BCE, the Great Pyramid of Giza was the tallest man-made structure in the world for over 3,800 years. It contains roughly 2.3 million stone blocks."
+  },
+  {
+    "id": "q14", "category": "History", "difficulty": "easy",
+    "question": "Who invented the telephone?",
+    "options": ["Thomas Edison", "Nikola Tesla", "Alexander Graham Bell", "Guglielmo Marconi"],
+    "correctIndex": 2,
+    "funFact": "Bell patented his telephone in 1876. The first words ever spoken over a telephone were 'Mr. Watson, come here — I want to see you,' directed at his assistant."
+  },
+  {
+    "id": "q15", "category": "History", "difficulty": "easy",
+    "question": "In which year did the Berlin Wall fall?",
+    "options": ["1987", "1988", "1989", "1991"],
+    "correctIndex": 2,
+    "funFact": "On November 9, 1989, East Germany opened its borders and jubilant crowds began dismantling the Wall. Germany was officially reunified less than a year later, on October 3, 1990."
+  },
+  {
+    "id": "q16", "category": "Geography", "difficulty": "easy",
+    "question": "Which is the largest ocean on Earth?",
+    "options": ["Atlantic", "Indian", "Arctic", "Pacific"],
+    "correctIndex": 3,
+    "funFact": "The Pacific Ocean covers about 165 million km² — more than all of Earth's landmass combined. The name 'Pacific' comes from the Latin for 'peaceful sea.'"
+  },
+  {
+    "id": "q17", "category": "Geography", "difficulty": "easy",
+    "question": "What is the longest river in the world?",
+    "options": ["Amazon", "Yangtze", "Nile", "Mississippi"],
+    "correctIndex": 2,
+    "funFact": "The Nile stretches approximately 6,650 km (4,130 miles) through northeastern Africa. It has supported human civilization for over 5,000 years."
+  },
+  {
+    "id": "q18", "category": "Geography", "difficulty": "easy",
+    "question": "On which continent is the Amazon rainforest located?",
+    "options": ["Africa", "Asia", "North America", "South America"],
+    "correctIndex": 3,
+    "funFact": "The Amazon rainforest covers over 5.5 million km² and produces about 20% of the world's oxygen. It's home to an estimated 10% of all species on Earth."
+  },
+  {
+    "id": "q19", "category": "Geography", "difficulty": "easy",
+    "question": "What is the capital city of Japan?",
+    "options": ["Osaka", "Kyoto", "Tokyo", "Hiroshima"],
+    "correctIndex": 2,
+    "funFact": "Tokyo is the world's most populous metropolitan area, home to about 37 million people. It was formerly called Edo until Emperor Meiji renamed it in 1868."
+  },
+  {
+    "id": "q20", "category": "Geography", "difficulty": "easy",
+    "question": "Which country has the largest total land area?",
+    "options": ["Canada", "Russia", "USA", "China"],
+    "correctIndex": 1,
+    "funFact": "Russia spans 17.1 million km² across 11 time zones — so large that when it's midnight in one part, it can be noon in another."
+  },
+  {
+    "id": "q21", "category": "Pop Culture", "difficulty": "easy",
+    "question": "Who sang the hit song 'Shape of You'?",
+    "options": ["Bruno Mars", "Justin Bieber", "Ed Sheeran", "Post Malone"],
+    "correctIndex": 2,
+    "funFact": "'Shape of You' (2017) became one of the best-selling singles of all time and spent 14 weeks at #1 in the UK. Ed Sheeran wrote it for someone else but kept it for himself."
+  },
+  {
+    "id": "q22", "category": "Pop Culture", "difficulty": "easy",
+    "question": "What is the name of the fictional kingdom in Disney's 'Frozen'?",
+    "options": ["Agrabah", "Genovia", "Arendelle", "Motunui"],
+    "correctIndex": 2,
+    "funFact": "Arendelle was inspired by Norway — specifically the village of Ålesund and the Nærøyfjord. The animators visited Norway to study its scenery and culture."
+  },
+  {
+    "id": "q23", "category": "Pop Culture", "difficulty": "easy",
+    "question": "In The Lion King, what is the name of the main lion cub?",
+    "options": ["Nala", "Mufasa", "Scar", "Simba"],
+    "correctIndex": 3,
+    "funFact": "The Lion King (1994) was inspired by Shakespeare's Hamlet. 'Simba' means 'lion' in Swahili, while 'Simba' also relates to 'strength' in other African languages."
+  },
+  {
+    "id": "q24", "category": "Pop Culture", "difficulty": "easy",
+    "question": "Who plays Tony Stark / Iron Man in the Marvel Cinematic Universe?",
+    "options": ["Chris Evans", "Chris Hemsworth", "Mark Ruffalo", "Robert Downey Jr."],
+    "correctIndex": 3,
+    "funFact": "Robert Downey Jr. portrayed Iron Man across 10 MCU films. His casting was controversial at first due to his troubled past, but it became one of Hollywood's greatest comeback stories."
+  },
+  {
+    "id": "q25", "category": "Pop Culture", "difficulty": "easy",
+    "question": "Super Mario is a famous video game character. What is his occupation?",
+    "options": ["Chef", "Carpenter", "Plumber", "Electrician"],
+    "correctIndex": 2,
+    "funFact": "Mario debuted as 'Jumpman' in Donkey Kong (1981). His plumber occupation was introduced in Mario Bros. (1983). He was named after Nintendo of America's landlord, Mario Segale."
+  },
+  {
+    "id": "q26", "category": "Tech & Digital", "difficulty": "easy",
+    "question": "What does 'URL' stand for?",
+    "options": ["Universal Resource Locator", "Uniform Resource Locator", "Unique Reference Link", "Universal Record Log"],
+    "correctIndex": 1,
+    "funFact": "URLs were invented by Tim Berners-Lee in 1994. Every URL has three main parts: the protocol (https://), the domain name, and the path to the specific resource."
+  },
+  {
+    "id": "q27", "category": "Tech & Digital", "difficulty": "easy",
+    "question": "What does 'SMS' stand for?",
+    "options": ["Social Media Service", "Simple Mail System", "Short Message Service", "Secure Messaging System"],
+    "correctIndex": 2,
+    "funFact": "The first SMS was sent on December 3, 1992, by engineer Neil Papworth. It read: 'Merry Christmas.' Today over 23 billion text messages are sent every day worldwide."
+  },
+  {
+    "id": "q28", "category": "Tech & Digital", "difficulty": "easy",
+    "question": "What does 'PDF' stand for?",
+    "options": ["Print Data File", "Portable Document Format", "Programmed Data Format", "Personal Digital File"],
+    "correctIndex": 1,
+    "funFact": "PDF was invented by Adobe co-founder John Warnock in 1991. It was designed so documents would look identical on any device — revolutionary in the early days of desktop computing."
+  },
+  {
+    "id": "q29", "category": "Tech & Digital", "difficulty": "easy",
+    "question": "What does 'GPS' stand for?",
+    "options": ["General Positioning System", "Geographic Processing System", "Guided Path System", "Global Positioning System"],
+    "correctIndex": 3,
+    "funFact": "GPS was originally developed by the US Department of Defense for military use. It was made available to civilians in the 1980s and became fully operational in 1995. It relies on a network of at least 24 satellites."
+  },
+  {
+    "id": "q30", "category": "Tech & Digital", "difficulty": "easy",
+    "question": "What does 'Wi-Fi' primarily enable?",
+    "options": ["Making phone calls", "Wireless internet connectivity", "Watching satellite TV", "Printing documents remotely"],
+    "correctIndex": 1,
+    "funFact": "Wi-Fi stands for 'Wireless Fidelity.' The term was coined by a branding agency in 1999. The underlying standard is IEEE 802.11, and modern Wi-Fi 6 can reach speeds over 9 Gbps."
+  },
+
+  {
+    "id": "q31", "category": "General Knowledge", "difficulty": "medium",
+    "question": "How many strings does a standard classical guitar have?",
+    "options": ["4", "5", "6", "7"],
+    "correctIndex": 2,
+    "funFact": "The guitar's six strings are tuned E-A-D-G-B-E (low to high). This specific tuning has been standard since the late 1700s and optimizes chord fingering across all musical keys."
+  },
+  {
+    "id": "q32", "category": "General Knowledge", "difficulty": "medium",
+    "question": "What is the square root of 196?",
+    "options": ["12", "13", "14", "16"],
+    "correctIndex": 2,
+    "funFact": "196 is a perfect square: 14 × 14 = 196. Perfect squares have whole number square roots — they were studied by ancient Babylonians over 4,000 years ago."
+  },
+  {
+    "id": "q33", "category": "General Knowledge", "difficulty": "medium",
+    "question": "In chess, which piece can only move diagonally?",
+    "options": ["Rook", "Knight", "Bishop", "King"],
+    "correctIndex": 2,
+    "funFact": "The bishop's diagonal movement means it always stays on the same color square. Each player starts with two bishops — one on white, one on black — giving them complementary coverage."
+  },
+  {
+    "id": "q34", "category": "General Knowledge", "difficulty": "medium",
+    "question": "In which year was the first iPhone released?",
+    "options": ["2005", "2006", "2007", "2008"],
+    "correctIndex": 2,
+    "funFact": "Steve Jobs unveiled the original iPhone on January 9, 2007, calling it 'an iPod, a phone, and an internet communicator' in one device. It went on sale on June 29, 2007 for $499."
+  },
+  {
+    "id": "q35", "category": "General Knowledge", "difficulty": "medium",
+    "question": "What is the most common blood type among humans globally?",
+    "options": ["A positive", "B positive", "AB positive", "O positive"],
+    "correctIndex": 3,
+    "funFact": "O positive (O+) is the most common blood type, found in about 38% of people worldwide. O negative (O-) is the universal donor type — it can be given to anyone in an emergency."
+  },
+  {
+    "id": "q36", "category": "Science", "difficulty": "medium",
+    "question": "What is the powerhouse of the cell?",
+    "options": ["Nucleus", "Ribosome", "Mitochondria", "Endoplasmic Reticulum"],
+    "correctIndex": 2,
+    "funFact": "Mitochondria generate ATP (adenosine triphosphate), the cell's energy currency, through a process called cellular respiration. They have their own DNA, suggesting they were once independent bacteria."
+  },
+  {
+    "id": "q37", "category": "Science", "difficulty": "medium",
+    "question": "What is the most abundant gas in Earth's atmosphere?",
+    "options": ["Oxygen", "Argon", "Carbon dioxide", "Nitrogen"],
+    "correctIndex": 3,
+    "funFact": "Nitrogen makes up about 78% of Earth's atmosphere. While we breathe it constantly, our bodies can't use it directly — we depend on bacteria to 'fix' it into usable forms."
+  },
+  {
+    "id": "q38", "category": "Science", "difficulty": "medium",
+    "question": "What is the chemical symbol for gold?",
+    "options": ["Go", "Gd", "Au", "Ag"],
+    "correctIndex": 2,
+    "funFact": "Au comes from 'Aurum,' the Latin word for gold. Gold is one of the few elements found naturally in its pure metallic form and has been prized by civilizations for over 6,000 years."
+  },
+  {
+    "id": "q39", "category": "Science", "difficulty": "medium",
+    "question": "Which vitamin does sunlight help the body produce?",
+    "options": ["Vitamin A", "Vitamin B12", "Vitamin C", "Vitamin D"],
+    "correctIndex": 3,
+    "funFact": "UVB rays from sunlight trigger vitamin D synthesis in the skin. Vitamin D is critical for bone health, immune function, and mood regulation. About 1 billion people worldwide are deficient."
+  },
+  {
+    "id": "q40", "category": "Science", "difficulty": "medium",
+    "question": "After the Sun, what is the closest star to Earth?",
+    "options": ["Sirius", "Proxima Centauri", "Betelgeuse", "Vega"],
+    "correctIndex": 1,
+    "funFact": "Proxima Centauri is about 4.24 light-years away — meaning its light takes 4.24 years to reach us. Despite being our nearest stellar neighbor, traveling there would take tens of thousands of years with current technology."
+  },
+  {
+    "id": "q41", "category": "History", "difficulty": "medium",
+    "question": "Who was the first woman to win a Nobel Prize?",
+    "options": ["Ada Lovelace", "Rosalind Franklin", "Marie Curie", "Florence Nightingale"],
+    "correctIndex": 2,
+    "funFact": "Marie Curie won the Nobel Prize in Physics in 1903 (shared) and in Chemistry in 1911 — making her the only person to win Nobel Prizes in two different sciences. She is still the only woman to have achieved this."
+  },
+  {
+    "id": "q42", "category": "History", "difficulty": "medium",
+    "question": "The Cold War was primarily between which two superpowers?",
+    "options": ["USA and China", "UK and USSR", "USA and USSR", "USA and Germany"],
+    "correctIndex": 2,
+    "funFact": "The Cold War (1947–1991) was a geopolitical tension between the US-led Western Bloc and the Soviet-led Eastern Bloc. It never became a direct military conflict ('hot war') between the two superpowers, partly due to the threat of mutually assured nuclear destruction."
+  },
+  {
+    "id": "q43", "category": "History", "difficulty": "medium",
+    "question": "In which year did the first crewed Moon landing occur?",
+    "options": ["1965", "1967", "1969", "1971"],
+    "correctIndex": 2,
+    "funFact": "Apollo 11 landed on the Moon on July 20, 1969. Neil Armstrong became the first human to walk on the Moon, famously saying, 'That's one small step for [a] man, one giant leap for mankind.'"
+  },
+  {
+    "id": "q44", "category": "History", "difficulty": "medium",
+    "question": "Which civilization built the ancient city of Machu Picchu?",
+    "options": ["Maya", "Aztec", "Inca", "Olmec"],
+    "correctIndex": 2,
+    "funFact": "Machu Picchu was built by the Inca Empire around 1450 CE at an altitude of 2,430 m in modern-day Peru. It was abandoned about 100 years later, possibly due to smallpox outbreaks, and was unknown to the outside world until 1911."
+  },
+  {
+    "id": "q45", "category": "History", "difficulty": "medium",
+    "question": "Who wrote 'The Art of War'?",
+    "options": ["Confucius", "Lao Tzu", "Sun Tzu", "Miyamoto Musashi"],
+    "correctIndex": 2,
+    "funFact": "Written around the 5th century BCE, The Art of War is one of the oldest and most influential military strategy texts. Today it is studied in business schools, sports coaching, and law programs worldwide."
+  },
+  {
+    "id": "q46", "category": "Geography", "difficulty": "medium",
+    "question": "What is the capital of Australia?",
+    "options": ["Sydney", "Melbourne", "Brisbane", "Canberra"],
+    "correctIndex": 3,
+    "funFact": "Canberra became Australia's capital in 1913 as a compromise between rival cities Sydney and Melbourne. The name is thought to derive from an Aboriginal word meaning 'meeting place.'"
+  },
+  {
+    "id": "q47", "category": "Geography", "difficulty": "medium",
+    "question": "What is the smallest country in the world by area?",
+    "options": ["Monaco", "San Marino", "Liechtenstein", "Vatican City"],
+    "correctIndex": 3,
+    "funFact": "Vatican City covers just 0.44 km² (110 acres) within Rome, Italy. Despite its tiny size, it is an independent state with its own bank, radio station, helipad, and mint."
+  },
+  {
+    "id": "q48", "category": "Geography", "difficulty": "medium",
+    "question": "Which mountain range separates Europe from Asia?",
+    "options": ["Alps", "Carpathians", "Caucasus", "Ural Mountains"],
+    "correctIndex": 3,
+    "funFact": "The Ural Mountains stretch about 2,500 km from the Arctic Ocean to the Ural River and are considered the traditional boundary between Europe and Asia. They are one of the oldest mountain ranges on Earth, formed over 250 million years ago."
+  },
+  {
+    "id": "q49", "category": "Geography", "difficulty": "medium",
+    "question": "In which city is the famous Sagrada Família cathedral located?",
+    "options": ["Madrid", "Lisbon", "Barcelona", "Valencia"],
+    "correctIndex": 2,
+    "funFact": "Designed by Antoni Gaudí, construction of the Sagrada Família began in 1882 and is still ongoing — making it one of the longest-running construction projects in history. It is expected to be completed around 2026."
+  },
+  {
+    "id": "q50", "category": "Geography", "difficulty": "medium",
+    "question": "Which two countries share the world's longest international border?",
+    "options": ["Russia and China", "USA and Mexico", "USA and Canada", "Brazil and Argentina"],
+    "correctIndex": 2,
+    "funFact": "The US-Canada border stretches 8,891 km (5,525 miles), making it the longest international border in the world. Much of it runs along the 49th parallel north and is largely unfortified."
+  },
+  {
+    "id": "q51", "category": "Pop Culture", "difficulty": "medium",
+    "question": "Which band recorded 'Bohemian Rhapsody'?",
+    "options": ["The Rolling Stones", "Led Zeppelin", "Queen", "The Beatles"],
+    "correctIndex": 2,
+    "funFact": "Released in 1975, Bohemian Rhapsody became the best-selling single of all time in the UK. Freddie Mercury wrote the 6-minute operatic rock epic — defying every music industry rule of the era."
+  },
+  {
+    "id": "q52", "category": "Pop Culture", "difficulty": "medium",
+    "question": "Who directed 'The Dark Knight' (2008)?",
+    "options": ["Steven Spielberg", "Tim Burton", "Christopher Nolan", "Zack Snyder"],
+    "correctIndex": 2,
+    "funFact": "Christopher Nolan's The Dark Knight grossed over $1 billion worldwide. Heath Ledger's portrayal of the Joker was so intense that Nolan described it as 'terrifying' on set. Ledger posthumously won the Academy Award for Best Supporting Actor."
+  },
+  {
+    "id": "q53", "category": "Pop Culture", "difficulty": "medium",
+    "question": "Who authored the Harry Potter book series?",
+    "options": ["Roald Dahl", "J.R.R. Tolkien", "J.K. Rowling", "C.S. Lewis"],
+    "correctIndex": 2,
+    "funFact": "J.K. Rowling conceived the idea for Harry Potter on a delayed train in 1990. She was a single mother on welfare when she finished the first manuscript. Harry Potter is the best-selling book series of all time, with over 600 million copies sold."
+  },
+  {
+    "id": "q54", "category": "Pop Culture", "difficulty": "medium",
+    "question": "Who painted the Mona Lisa?",
+    "options": ["Michelangelo", "Raphael", "Caravaggio", "Leonardo da Vinci"],
+    "correctIndex": 3,
+    "funFact": "Leonardo da Vinci painted the Mona Lisa between 1503 and 1519. She has no eyebrows (fashion of the time), and the background landscape on her left and right are at different levels — intentionally so, to create an unsettling visual effect."
+  },
+  {
+    "id": "q55", "category": "Pop Culture", "difficulty": "medium",
+    "question": "Which country is the origin of the martial art 'Taekwondo'?",
+    "options": ["Japan", "China", "South Korea", "Thailand"],
+    "correctIndex": 2,
+    "funFact": "Taekwondo originated in Korea and is characterized by its emphasis on head-height kicks and jumping/spinning kicks. It became an Olympic sport at the 2000 Sydney Games."
+  },
+  {
+    "id": "q56", "category": "Tech & Digital", "difficulty": "medium",
+    "question": "What does 'HTML' stand for?",
+    "options": ["HyperText Markup Language", "High Transfer Markup Language", "HyperText Multiple Language", "Hyperlink Text Management Language"],
+    "correctIndex": 0,
+    "funFact": "HTML was invented by Tim Berners-Lee in 1991 as the standard language for creating web pages. The latest version, HTML5, introduced support for video, audio, and complex web applications without plugins."
+  },
+  {
+    "id": "q57", "category": "Tech & Digital", "difficulty": "medium",
+    "question": "What does 'CPU' stand for?",
+    "options": ["Core Processing Unit", "Central Processing Unit", "Computer Processing Utility", "Central Program Unit"],
+    "correctIndex": 1,
+    "funFact": "The CPU is the 'brain' of a computer, executing instructions. Modern CPUs can perform billions of operations per second (GHz). The first commercial CPU, the Intel 4004, was released in 1971 and ran at 740 kHz."
+  },
+  {
+    "id": "q58", "category": "Tech & Digital", "difficulty": "medium",
+    "question": "What does 'RAM' stand for?",
+    "options": ["Rapid Access Memory", "Random Access Memory", "Read Anytime Memory", "Real Allocation Memory"],
+    "correctIndex": 1,
+    "funFact": "RAM is your computer's short-term memory — it stores data your CPU is actively using. When you restart your computer, RAM is wiped clean. More RAM generally means you can run more programs simultaneously without slowdown."
+  },
+  {
+    "id": "q59", "category": "Tech & Digital", "difficulty": "medium",
+    "question": "What does 'VPN' stand for?",
+    "options": ["Verified Private Node", "Virtual Private Network", "Virtual Protocol Navigation", "Verified Protocol Network"],
+    "correctIndex": 1,
+    "funFact": "A VPN encrypts your internet traffic and masks your IP address, protecting your privacy and allowing you to access geo-restricted content. VPN usage grew 27.1% in 2022, partly driven by remote work."
+  },
+  {
+    "id": "q60", "category": "Tech & Digital", "difficulty": "medium",
+    "question": "In which year was Facebook founded?",
+    "options": ["2002", "2003", "2004", "2005"],
+    "correctIndex": 2,
+    "funFact": "Mark Zuckerberg launched Facebook from his Harvard dorm room on February 4, 2004. It reached 1 million users within its first year. Today it has over 3 billion monthly active users and is part of Meta Platforms Inc."
+  },
+
+  {
+    "id": "q61", "category": "General Knowledge", "difficulty": "hard",
+    "question": "In which year was the United Nations founded?",
+    "options": ["1943", "1944", "1945", "1946"],
+    "correctIndex": 2,
+    "funFact": "The UN was established on October 24, 1945, after WWII, with 51 founding member states. Today it has 193 members. Its six main organs include the General Assembly, Security Council, and International Court of Justice."
+  },
+  {
+    "id": "q62", "category": "General Knowledge", "difficulty": "hard",
+    "question": "What element has the atomic symbol 'Fe'?",
+    "options": ["Fluorine", "Fermium", "Iron", "Francium"],
+    "correctIndex": 2,
+    "funFact": "Fe comes from 'Ferrum,' the Latin word for iron. Iron is the most abundant element on Earth by mass (it forms most of Earth's core) and is crucial for life — it carries oxygen in hemoglobin."
+  },
+  {
+    "id": "q63", "category": "General Knowledge", "difficulty": "hard",
+    "question": "What is the rarest blood type?",
+    "options": ["A negative", "B negative", "O negative", "AB negative"],
+    "correctIndex": 3,
+    "funFact": "AB negative is the rarest blood type, occurring in under 1% of people. However, people with AB positive blood are 'universal plasma donors' — their plasma can be given to anyone."
+  },
+  {
+    "id": "q64", "category": "General Knowledge", "difficulty": "hard",
+    "question": "How many chambers does the human heart have?",
+    "options": ["2", "3", "4", "5"],
+    "correctIndex": 2,
+    "funFact": "The heart has four chambers: two atria (receiving) and two ventricles (pumping). The right side pumps blood to the lungs; the left side pumps oxygenated blood to the rest of the body. The heart beats about 100,000 times per day."
+  },
+  {
+    "id": "q65", "category": "General Knowledge", "difficulty": "hard",
+    "question": "How many sides does a dodecagon have?",
+    "options": ["10", "11", "12", "14"],
+    "correctIndex": 2,
+    "funFact": "A dodecagon has 12 sides. 'Dodeca-' comes from the Greek word for twelve. The UK's 50-pence and 20-pence coins are heptagonal (7 sides) — chosen because this shape rolls uniformly in vending machines."
+  },
+  {
+    "id": "q66", "category": "Science", "difficulty": "hard",
+    "question": "What is the approximate half-life of Carbon-14?",
+    "options": ["573 years", "5,730 years", "57,300 years", "573,000 years"],
+    "correctIndex": 1,
+    "funFact": "Carbon-14 dating is used by archaeologists to date organic material up to about 50,000 years old. Because living things constantly absorb C-14, once they die the C-14 decays at a predictable rate, letting scientists calculate age."
+  },
+  {
+    "id": "q67", "category": "Science", "difficulty": "hard",
+    "question": "What is Avogadro's number?",
+    "options": ["3.14 × 10²³", "6.02 × 10²³", "9.81 × 10²³", "1.67 × 10²³"],
+    "correctIndex": 1,
+    "funFact": "6.022 × 10²³ (Avogadro's number) defines one mole of any substance — the number of particles in exactly 12 grams of Carbon-12. It's named after Italian scientist Amedeo Avogadro and is fundamental to chemistry."
+  },
+  {
+    "id": "q68", "category": "Science", "difficulty": "hard",
+    "question": "How many chromosomes do typical human cells contain?",
+    "options": ["23", "44", "46", "48"],
+    "correctIndex": 2,
+    "funFact": "Humans have 46 chromosomes arranged in 23 pairs — one set from each parent. Chromosomes 1–22 are autosomes; the 23rd pair determines biological sex (XX = female, XY = male). Down syndrome results from an extra copy of chromosome 21."
+  },
+  {
+    "id": "q69", "category": "Science", "difficulty": "hard",
+    "question": "Which planet has a day that is longer than its year?",
+    "options": ["Mercury", "Mars", "Neptune", "Venus"],
+    "correctIndex": 3,
+    "funFact": "Venus rotates so slowly that one Venusian day (243 Earth days) is longer than its year (225 Earth days). It also rotates backwards compared to most planets — the Sun rises in the west and sets in the east on Venus."
+  },
+  {
+    "id": "q70", "category": "Science", "difficulty": "hard",
+    "question": "What does DNA stand for?",
+    "options": ["Deoxyribose Nucleic Acid", "Deoxyribonucleic Acid", "Double Nitrogen Acid", "Dinucleotide Acid"],
+    "correctIndex": 1,
+    "funFact": "DNA's double-helix structure was discovered by Watson, Crick, Wilkins, and Franklin in 1953. If you stretched out all the DNA in one human cell, it would be about 2 meters long — yet it fits inside a nucleus just 6 micrometres wide."
+  },
+  {
+    "id": "q71", "category": "History", "difficulty": "hard",
+    "question": "The Treaty of Versailles officially ended which conflict?",
+    "options": ["The Franco-Prussian War", "The Crimean War", "World War I", "World War II"],
+    "correctIndex": 2,
+    "funFact": "Signed on June 28, 1919, the Treaty of Versailles imposed harsh reparations on Germany, including 132 billion gold marks. Many historians argue these punitive terms contributed directly to the economic instability that enabled the rise of the Nazi Party."
+  },
+  {
+    "id": "q72", "category": "History", "difficulty": "hard",
+    "question": "Who was the last Emperor of China?",
+    "options": ["Guangxu", "Tongzhi", "Xuantong (Puyi)", "Qianlong"],
+    "correctIndex": 2,
+    "funFact": "Puyi (Xuantong Emperor) ascended the throne at age 2 in 1908 and was forced to abdicate in 1912, ending over 2,000 years of imperial rule. His extraordinary life — spanning emperor, prisoner of war, and gardener — was depicted in Bernardo Bertolucci's Oscar-winning film The Last Emperor (1987)."
+  },
+  {
+    "id": "q73", "category": "History", "difficulty": "hard",
+    "question": "In which year was the Magna Carta signed?",
+    "options": ["1066", "1215", "1348", "1492"],
+    "correctIndex": 1,
+    "funFact": "King John of England sealed the Magna Carta on June 15, 1215 at Runnymede. It established for the first time that the king was subject to the rule of law. It directly influenced the US Constitution, the UN Declaration of Human Rights, and countless other foundational legal documents."
+  },
+  {
+    "id": "q74", "category": "History", "difficulty": "hard",
+    "question": "What was the name of the first artificial satellite launched into space?",
+    "options": ["Vostok 1", "Explorer 1", "Sputnik 1", "Luna 1"],
+    "correctIndex": 2,
+    "funFact": "The Soviet Union launched Sputnik 1 on October 4, 1957, shocking the Western world and triggering the Space Race. It was about the size of a beach ball (58 cm diameter) and took 98 minutes to orbit Earth. Its radio beep could be picked up by amateur radios worldwide."
+  },
+  {
+    "id": "q75", "category": "History", "difficulty": "hard",
+    "question": "In what year did Tim Berners-Lee invent the World Wide Web?",
+    "options": ["1983", "1985", "1989", "1993"],
+    "correctIndex": 2,
+    "funFact": "Berners-Lee proposed the Web in March 1989 at CERN in Geneva. The first website — a page describing the Web project — went live on August 6, 1991. Berners-Lee chose not to patent the Web, giving it freely to the world."
+  },
+  {
+    "id": "q76", "category": "Geography", "difficulty": "hard",
+    "question": "What is the deepest lake in the world?",
+    "options": ["Lake Titicaca", "Caspian Sea", "Lake Superior", "Lake Baikal"],
+    "correctIndex": 3,
+    "funFact": "Lake Baikal in Siberia, Russia, reaches a depth of 1,642 m (5,387 ft) and contains about 20% of the world's unfrozen surface fresh water — more than all the North American Great Lakes combined. It is also the world's oldest lake at 25–30 million years."
+  },
+  {
+    "id": "q77", "category": "Geography", "difficulty": "hard",
+    "question": "What is the longest mountain range in the world?",
+    "options": ["Himalayas", "Rocky Mountains", "Andes", "Alps"],
+    "correctIndex": 2,
+    "funFact": "The Andes stretch 7,000 km (4,350 miles) along the western coast of South America, running through seven countries. They are also the world's highest mountain range outside Asia and are home to the highest active volcano, Ojos del Salado."
+  },
+  {
+    "id": "q78", "category": "Geography", "difficulty": "hard",
+    "question": "Which African country has three capital cities?",
+    "options": ["Nigeria", "Ethiopia", "Kenya", "South Africa"],
+    "correctIndex": 3,
+    "funFact": "South Africa has three capitals: Pretoria (executive/administrative), Cape Town (legislative), and Bloemfontein (judicial). This division was established as a compromise among regions during the formation of the Union of South Africa in 1910."
+  },
+  {
+    "id": "q79", "category": "Geography", "difficulty": "hard",
+    "question": "What is the official currency of Switzerland?",
+    "options": ["Euro", "Swiss Franc", "Deutschmark", "Schilling"],
+    "correctIndex": 1,
+    "funFact": "Switzerland is surrounded by Eurozone countries but chose not to adopt the Euro, keeping the Swiss Franc (CHF). The Swiss Franc is considered one of the world's 'safe-haven' currencies — investors flock to it in times of global economic uncertainty."
+  },
+  {
+    "id": "q80", "category": "Geography", "difficulty": "hard",
+    "question": "What is the capital of New Zealand?",
+    "options": ["Auckland", "Christchurch", "Wellington", "Hamilton"],
+    "correctIndex": 2,
+    "funFact": "Wellington has been New Zealand's capital since 1865, chosen partly for its central location. While Auckland is much larger, Wellington is known as 'the coolest little capital in the world' and is frequently rated one of the most liveable cities globally."
+  },
+  {
+    "id": "q81", "category": "Pop Culture", "difficulty": "hard",
+    "question": "Which novel opens with the line 'Call me Ishmael'?",
+    "options": ["The Old Man and the Sea", "Billy Budd", "Moby-Dick", "20,000 Leagues Under the Sea"],
+    "correctIndex": 2,
+    "funFact": "Herman Melville's Moby-Dick (1851) begins with one of literature's most famous opening lines. Despite being a masterpiece today, it sold poorly during Melville's lifetime. It wasn't recognized as a classic until decades after his death."
+  },
+  {
+    "id": "q82", "category": "Pop Culture", "difficulty": "hard",
+    "question": "Who composed the classical piece 'The Four Seasons'?",
+    "options": ["Johann Sebastian Bach", "Wolfgang Amadeus Mozart", "Antonio Vivaldi", "Ludwig van Beethoven"],
+    "correctIndex": 2,
+    "funFact": "Antonio Vivaldi composed The Four Seasons around 1723. Each of the four violin concertos depicts a season with birdsong, storms, and other natural sounds — making it one of the earliest examples of programme music (music that tells a story)."
+  },
+  {
+    "id": "q83", "category": "Pop Culture", "difficulty": "hard",
+    "question": "Which novelist wrote 'One Hundred Years of Solitude'?",
+    "options": ["Mario Vargas Llosa", "Jorge Luis Borges", "Isabel Allende", "Gabriel García Márquez"],
+    "correctIndex": 3,
+    "funFact": "Published in 1967, One Hundred Years of Solitude by Colombian author Gabriel García Márquez is the seminal work of magical realism. It sold over 50 million copies and won García Márquez the Nobel Prize in Literature in 1982."
+  },
+  {
+    "id": "q84", "category": "Pop Culture", "difficulty": "hard",
+    "question": "In Breaking Bad, what subject does Walter White teach?",
+    "options": ["Physics", "Biology", "Chemistry", "Mathematics"],
+    "correctIndex": 2,
+    "funFact": "Bryan Cranston's portrayal of chemistry teacher-turned-drug-kingpin Walter White is considered one of the greatest TV performances ever. The show's writers consulted real chemists to make the meth-cooking science as accurate as possible while deliberately omitting key steps."
+  },
+  {
+    "id": "q85", "category": "Pop Culture", "difficulty": "hard",
+    "question": "Which best-selling video game allows players to build anything from blocks?",
+    "options": ["Roblox", "Terraria", "Minecraft", "Fortnite"],
+    "correctIndex": 2,
+    "funFact": "Minecraft, created by Markus 'Notch' Persson and released in 2011, is the best-selling video game of all time with over 300 million copies sold across all platforms. It is used in over 115 countries as an educational tool."
+  },
+  {
+    "id": "q86", "category": "Tech & Digital", "difficulty": "hard",
+    "question": "What does 'HTTPS' stand for?",
+    "options": ["Hybrid Transfer Protocol Secure", "HyperText Transfer Protocol Secure", "High-Trust Protocol System", "Hyperlink Transfer Protocol Standard"],
+    "correctIndex": 1,
+    "funFact": "HTTPS encrypts data between your browser and a website using TLS (Transport Layer Security). The padlock icon in your browser means the connection is encrypted. Without HTTPS, anyone on the same network could intercept your data in plain text."
+  },
+  {
+    "id": "q87", "category": "Tech & Digital", "difficulty": "hard",
+    "question": "What is the default port number for HTTPS traffic?",
+    "options": ["80", "443", "8080", "3000"],
+    "correctIndex": 1,
+    "funFact": "Port 443 is reserved for HTTPS, while port 80 is for unencrypted HTTP. Port numbers below 1024 are 'well-known ports' assigned by IANA. Your browser automatically uses the correct port when you type a URL — you almost never need to specify it manually."
+  },
+  {
+    "id": "q88", "category": "Tech & Digital", "difficulty": "hard",
+    "question": "What does 'SQL' stand for?",
+    "options": ["Sequential Query Language", "Structured Query Language", "Standard Queue Logic", "System Query Language"],
+    "correctIndex": 1,
+    "funFact": "SQL (Structured Query Language) was developed at IBM in the 1970s and standardized by ANSI in 1986. It remains the dominant language for interacting with relational databases. SQL skills are among the most in-demand in data analytics and software engineering."
+  },
+  {
+    "id": "q89", "category": "Tech & Digital", "difficulty": "hard",
+    "question": "What does 'API' stand for?",
+    "options": ["Application Protocol Interface", "Application Programming Interface", "Automated Program Integration", "Advanced Protocol Interaction"],
+    "correctIndex": 1,
+    "funFact": "APIs allow different software systems to communicate with each other. When you log in to an app using Google, or check the weather on your phone, you're using an API. The API economy drives billions of dollars in digital services every year."
+  },
+  {
+    "id": "q90", "category": "Tech & Digital", "difficulty": "hard",
+    "question": "Who is credited with inventing the World Wide Web?",
+    "options": ["Bill Gates", "Steve Jobs", "Tim Berners-Lee", "Vint Cerf"],
+    "correctIndex": 2,
+    "funFact": "Tim Berners-Lee invented the Web in 1989 while working at CERN. He created HTML, HTTP, and the first web browser/editor. He deliberately chose not to patent his invention, ensuring the Web remained open and free for all humanity."
+  },
+  {
+    "id": "q91", "category": "General Knowledge", "difficulty": "expert",
+    "question": "Which chemical element was named after the planet Uranus?",
+    "options": ["Neptunium", "Uranium", "Plutonium", "Tellurium"],
+    "correctIndex": 1,
+    "funFact": "Uranium was discovered in 1789 by Martin Klaproth and named after Uranus, discovered just 8 years earlier. It's the heaviest naturally occurring element and the fuel for nuclear power plants."
+  },
+  {
+    "id": "q92", "category": "General Knowledge", "difficulty": "expert",
+    "question": "What logical fallacy assumes that something happening before an event must have caused it?",
+    "options": ["Ad hominem", "Post hoc ergo propter hoc", "Straw man", "False dichotomy"],
+    "correctIndex": 1,
+    "funFact": "'Post hoc ergo propter hoc' is Latin for 'after this, therefore because of this.' It's one of the most common reasoning errors in politics and everyday arguments."
+  },
+  {
+    "id": "q93", "category": "General Knowledge", "difficulty": "expert",
+    "question": "Which mathematician established that some infinities are larger than others, via his famous diagonal argument?",
+    "options": ["Kurt Gödel", "Bertrand Russell", "Georg Cantor", "David Hilbert"],
+    "correctIndex": 2,
+    "funFact": "Georg Cantor's work on the cardinality of infinite sets showed that the infinity of real numbers (uncountable) is strictly larger than the infinity of natural numbers (countable), revolutionising mathematics."
+  },
+  {
+    "id": "q94", "category": "General Knowledge", "difficulty": "expert",
+    "question": "The Dunning-Kruger effect describes people with limited knowledge who overestimate their competence. In what year was the paper published?",
+    "options": ["1989", "1994", "1999", "2004"],
+    "correctIndex": 2,
+    "funFact": "The 1999 paper 'Unskilled and Unaware of It' by David Dunning and Justin Kruger won an Ig Nobel Prize in 2000 and has been cited over 10,000 times in psychology, education, and management literature."
+  },
+  {
+    "id": "q95", "category": "General Knowledge", "difficulty": "expert",
+    "question": "In the Monty Hall problem, if you initially pick door 1 and the host reveals a goat behind door 3, what is the probability of winning if you switch to door 2?",
+    "options": ["1/3", "1/2", "2/3", "3/4"],
+    "correctIndex": 2,
+    "funFact": "Switching always gives a 2/3 chance of winning. This counterintuitive result baffled thousands of mathematicians when Marilyn vos Savant published it in 1990 — including many with PhDs."
+  },
+  {
+    "id": "q96", "category": "Science", "difficulty": "expert",
+    "question": "The Chandrasekhar limit (~1.4 solar masses) defines the maximum stable mass of which astronomical object?",
+    "options": ["Neutron star", "White dwarf", "Brown dwarf", "Red giant core"],
+    "correctIndex": 1,
+    "funFact": "When a white dwarf exceeds the Chandrasekhar limit, it undergoes a Type Ia supernova — explosions so consistently bright they became 'standard candles' used to discover the accelerating expansion of the universe."
+  },
+  {
+    "id": "q97", "category": "Science", "difficulty": "expert",
+    "question": "Which enzyme unwinds the DNA double helix ahead of the replication fork to prevent supercoiling?",
+    "options": ["DNA Ligase", "DNA Polymerase III", "Primase", "DNA Gyrase (Topoisomerase II)"],
+    "correctIndex": 3,
+    "funFact": "DNA Gyrase introduces negative supercoils to counteract the positive supercoiling that builds up as the DNA helix is unwound during replication. Many antibiotics, like fluoroquinolones, work by inhibiting bacterial gyrase."
+  },
+  {
+    "id": "q98", "category": "Science", "difficulty": "expert",
+    "question": "Below which critical temperature does liquid helium-4 become a superfluid, climbing up the walls of its container?",
+    "options": ["0.5 K", "2.17 K", "4.22 K", "7.8 K"],
+    "correctIndex": 1,
+    "funFact": "At 2.17 K (the lambda point), helium-4 transitions to a superfluid state with zero viscosity, allowing it to flow without any friction and even spontaneously creep over the rim of its container."
+  },
+  {
+    "id": "q99", "category": "Science", "difficulty": "expert",
+    "question": "The Higgs boson, detected at CERN in 2012, is the quantum of which fundamental field?",
+    "options": ["The electromagnetic field", "The weak nuclear field", "The Higgs field", "The gluon field"],
+    "correctIndex": 2,
+    "funFact": "The Higgs field permeates all of space. Particles that interact strongly with it have more mass, while photons don't interact with it at all — which is why light has no mass. Peter Higgs shared the 2013 Nobel Prize for this prediction."
+  },
+  {
+    "id": "q100", "category": "Science", "difficulty": "expert",
+    "question": "The Hardy-Weinberg equilibrium in population genetics predicts allele frequencies will remain constant only when which condition is met?",
+    "options": ["Population size is over 1,000", "No mutation, migration, genetic drift, or natural selection occurs", "Mating is assortative by phenotype", "Generations do not overlap"],
+    "correctIndex": 1,
+    "funFact": "Hardy-Weinberg equilibrium is population genetics' null hypothesis. Because real populations almost never meet all five conditions, detecting departures from equilibrium reveals which evolutionary forces are acting on a population."
+  },
+  {
+    "id": "q101", "category": "History", "difficulty": "expert",
+    "question": "The Defenestration of Prague in 1618 — throwing Catholic officials from a castle window — directly triggered which conflict?",
+    "options": ["The Seven Years' War", "The War of Austrian Succession", "The Thirty Years' War", "The English Civil War"],
+    "correctIndex": 2,
+    "funFact": "The thrown officials survived (Catholics claimed angels caught them; Protestants said a manure pile did). The incident sparked a devastating war that killed up to 8 million Europeans and reshaped the political map of Europe."
+  },
+  {
+    "id": "q102", "category": "History", "difficulty": "expert",
+    "question": "The Battle of Adwa in 1896 was historically significant because it resulted in which outcome?",
+    "options": ["Britain defeating the Zulu Kingdom", "Ethiopia defeating Italy, remaining the only African nation to repel colonisation", "The Boers defeating Britain in the First Anglo-Boer War", "France annexing Madagascar"],
+    "correctIndex": 1,
+    "funFact": "Emperor Menelik II led 100,000 Ethiopian troops to a decisive victory over Italy at Adwa. The defeat was so humiliating that Italy was forced to recognise Ethiopian sovereignty — a symbol of African resistance still celebrated today."
+  },
+  {
+    "id": "q103", "category": "History", "difficulty": "expert",
+    "question": "Which 1930s economic theory argues that government spending stimulates a depressed economy through a 'multiplier effect'?",
+    "options": ["Monetarism", "Supply-side economics", "Keynesian economics", "Austrian school theory"],
+    "correctIndex": 2,
+    "funFact": "John Maynard Keynes' 'General Theory of Employment, Interest and Money' (1936) challenged classical economics and formed the intellectual basis for the New Deal and post-WWII economic management."
+  },
+  {
+    "id": "q104", "category": "History", "difficulty": "expert",
+    "question": "The secret Sykes-Picot Agreement of 1916 divided which region's Arab territories between Britain and France?",
+    "options": ["North Africa", "The Balkans", "The Middle East (former Ottoman Arab provinces)", "Central Asia"],
+    "correctIndex": 2,
+    "funFact": "Sykes-Picot drew straight-line borders across the Middle East largely ignoring ethnic, tribal, and religious communities — a legacy widely blamed for ongoing regional instability a century later."
+  },
+  {
+    "id": "q105", "category": "History", "difficulty": "expert",
+    "question": "Which act, passed by Germany's Reichstag in March 1933, effectively ended the Weimar Republic and transferred full legislative power to Hitler's cabinet?",
+    "options": ["The Reichstag Fire Decree", "The Night of the Long Knives Act", "The Enabling Act", "The Nuremberg Laws"],
+    "correctIndex": 2,
+    "funFact": "The Enabling Act of 1933 was passed with the help of intimidation, the banning of opposition parties, and the absence of imprisoned Communist MPs. It gave Hitler's cabinet four-year unlimited legislative power — effectively making him dictator."
+  },
+  {
+    "id": "q106", "category": "Geography", "difficulty": "expert",
+    "question": "Which country contains the world's largest salt flat, the Salar de Uyuni, which also holds up to 70% of global lithium reserves?",
+    "options": ["Argentina", "Chile", "Bolivia", "Peru"],
+    "correctIndex": 2,
+    "funFact": "At over 10,500 km², Bolivia's Salar de Uyuni is so flat and reflective it is used to calibrate the altitude sensors of orbiting satellites. Its lithium deposits make it a crucial player in the global shift to electric vehicles."
+  },
+  {
+    "id": "q107", "category": "Geography", "difficulty": "expert",
+    "question": "The Strait of Malacca, through which ~80,000 ships pass annually, connects which two major bodies of water?",
+    "options": ["The Indian Ocean and the South China Sea", "The Red Sea and the Persian Gulf", "The Pacific Ocean and the Coral Sea", "The Andaman Sea and the Java Sea"],
+    "correctIndex": 0,
+    "funFact": "About 25% of the world's traded goods, including a third of global oil, passes through the Strait of Malacca. Its strategic importance has made it a historical flashpoint for piracy and great-power competition."
+  },
+  {
+    "id": "q108", "category": "Geography", "difficulty": "expert",
+    "question": "Which warm ocean current system is responsible for keeping Western Europe far milder than other regions at the same latitude?",
+    "options": ["The Labrador Current", "The North Atlantic Drift (Gulf Stream extension)", "The Canary Current", "The Norwegian Current"],
+    "correctIndex": 1,
+    "funFact": "Without the Gulf Stream and North Atlantic Drift, London (51°N) would have a climate similar to Newfoundland, Canada — far colder and snowier. Some climate models predict this current could weaken significantly due to global warming."
+  },
+  {
+    "id": "q109", "category": "Geography", "difficulty": "expert",
+    "question": "The Coriolis effect causes the rotation of large storm systems. In which hemisphere do hurricanes rotate counterclockwise?",
+    "options": ["Southern hemisphere", "Northern hemisphere", "Both hemispheres equally", "Neither — Coriolis does not affect large storms"],
+    "correctIndex": 1,
+    "funFact": "In the Northern Hemisphere, the Coriolis effect deflects moving air to the right, causing counterclockwise rotation in cyclones. In the Southern Hemisphere, air deflects left, so cyclones spin clockwise."
+  },
+  {
+    "id": "q110", "category": "Geography", "difficulty": "expert",
+    "question": "China's Loess Plateau, covering ~640,000 km² with deposits up to 400m deep, is primarily composed of which material?",
+    "options": ["Ancient volcanic ash", "Wind-deposited silt (loess)", "Eroded limestone", "Glacial till"],
+    "correctIndex": 1,
+    "funFact": "The Loess Plateau is the world's largest loess deposit, formed by fine silt blown by wind over millennia. It is one of the world's most erosion-prone regions — and the cradle of Chinese civilisation."
+  },
+  {
+    "id": "q111", "category": "Pop Culture", "difficulty": "expert",
+    "question": "Which film won the very first Academy Award for Best Picture at the ceremony held in May 1929?",
+    "options": ["The Jazz Singer", "Sunrise: A Song of Two Humans", "Wings", "7th Heaven"],
+    "correctIndex": 2,
+    "funFact": "Wings (1927), a World War I aerial combat film, won Best Picture at the first Oscars ceremony — a 15-minute banquet at the Hollywood Roosevelt Hotel. The entire event was so short the winners were announced three months in advance."
+  },
+  {
+    "id": "q112", "category": "Pop Culture", "difficulty": "expert",
+    "question": "Which single holds the Guinness World Record as the best-selling physical single of all time?",
+    "options": ["Michael Jackson — Thriller", "Elton John — Candle in the Wind 1997", "The Beatles — Something", "Whitney Houston — I Will Always Love You"],
+    "correctIndex": 1,
+    "funFact": "Elton John's tribute to Princess Diana sold over 33 million physical copies after her death in 1997 — more than double the previous record. All proceeds went to the Diana, Princess of Wales Memorial Fund."
+  },
+  {
+    "id": "q113", "category": "Pop Culture", "difficulty": "expert",
+    "question": "The Bechdel Test for films requires: two named female characters who talk to each other about what topic?",
+    "options": ["Their careers or ambitions", "Their family relationships", "Something other than a man", "Current events or world affairs"],
+    "correctIndex": 2,
+    "funFact": "Introduced in Alison Bechdel's 1985 comic strip, the test is startlingly simple yet over half of Hollywood films fail it. It became a widely-used — if imperfect — proxy for measuring female representation in cinema."
+  },
+  {
+    "id": "q114", "category": "Pop Culture", "difficulty": "expert",
+    "question": "Which home video game console, released in 1972, is considered the first commercially successful home gaming system?",
+    "options": ["Atari 2600", "Magnavox Odyssey", "Fairchild Channel F", "ColecoVision"],
+    "correctIndex": 1,
+    "funFact": "The Magnavox Odyssey predated Atari's Pong by two years. It had no digital display — players placed plastic overlays on their TV screens. It sold ~350,000 units and directly inspired Nolan Bushnell to create Atari."
+  },
+  {
+    "id": "q115", "category": "Pop Culture", "difficulty": "expert",
+    "question": "Alan Turing introduced his famous test for machine intelligence in which 1950 academic paper?",
+    "options": ["'Mechanical Intelligence and Cognition'", "'Computing Machinery and Intelligence'", "'The Imitation Game Protocols'", "'Minds, Machines and Gödel'"],
+    "correctIndex": 1,
+    "funFact": "Turing called his idea the 'imitation game' — if a machine's typed responses are indistinguishable from a human's, it passes the test. The 2014 film about his life is named 'The Imitation Game' after this concept."
+  },
+  {
+    "id": "q116", "category": "Tech & Digital", "difficulty": "expert",
+    "question": "Which cryptographic hash function does the Bitcoin network use to secure transactions and produce new blocks?",
+    "options": ["MD5", "SHA-256", "AES-256", "RSA-2048"],
+    "correctIndex": 1,
+    "funFact": "Bitcoin miners race to find an input whose SHA-256 hash has a specific number of leading zeros. This 'proof of work' makes altering transaction history computationally prohibitive, securing the blockchain."
+  },
+  {
+    "id": "q117", "category": "Tech & Digital", "difficulty": "expert",
+    "question": "In algorithmic complexity, what does the Big-O notation O(log n) typically represent?",
+    "options": ["Linear time — doubles with each additional element", "Constant time — same speed regardless of input size", "Logarithmic time — grows slowly as input doubles", "Quadratic time — slows dramatically with large inputs"],
+    "correctIndex": 2,
+    "funFact": "Binary search runs in O(log n) time — searching 1 billion sorted items takes only ~30 comparisons. This logarithmic scaling is why efficient data structures like balanced trees and heaps are so powerful."
+  },
+  {
+    "id": "q118", "category": "Tech & Digital", "difficulty": "expert",
+    "question": "The Domain Name System (DNS), developed in 1983, replaced which earlier internet addressing mechanism?",
+    "options": ["ARPANET's centralised address registry", "A single HOSTS.TXT file maintained at Stanford Research Institute", "MILNET's routing table protocol", "The X.25 addressing standard"],
+    "correctIndex": 1,
+    "funFact": "Before DNS, every computer on the internet manually downloaded a single HOSTS.TXT file from SRI to resolve hostnames to IP addresses. As the internet grew, updating this file became impossibly slow — DNS was the solution."
+  },
+  {
+    "id": "q119", "category": "Tech & Digital", "difficulty": "expert",
+    "question": "Which programming paradigm, rooted in Alonzo Church's lambda calculus, treats computation as the evaluation of mathematical functions and avoids changing state?",
+    "options": ["Object-oriented programming", "Procedural programming", "Functional programming", "Event-driven programming"],
+    "correctIndex": 2,
+    "funFact": "Functional programming's foundations (lambda calculus, 1930s) predate electronic computers. Languages like Haskell, Erlang, and Clojure embrace it fully, while modern JavaScript, Python, and Scala borrow heavily from its concepts."
+  },
+  {
+    "id": "q120", "category": "Tech & Digital", "difficulty": "expert",
+    "question": "The term 'technical debt' — shortcuts in code that must eventually be repaid through refactoring — was coined in 1992 by which software pioneer?",
+    "options": ["Martin Fowler", "Kent Beck", "Ward Cunningham", "Robert C. Martin"],
+    "correctIndex": 2,
+    "funFact": "Ward Cunningham, who also created the first wiki, introduced the technical debt metaphor to explain to non-technical managers why accumulated shortcuts slow future development — just as financial debt accumulates interest."
+  }
+]
